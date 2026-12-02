@@ -1,0 +1,1312 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HoopVN – Bóng Rổ Việt Nam</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--orange:#FF6B00;--orange-dark:#cc5500;--black:#121212;--dark:#1a1a1a;--dark2:#222;--gray:#2e2e2e;--gray2:#444;--lg:#aaa;--wh:#fff;--card:#1e1e1e;--rad:10px;--sh:0 4px 20px rgba(255,107,0,.15)}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--wh);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;min-height:100vh}
+a{text-decoration:none;color:inherit}ul{list-style:none}
+h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:700;line-height:1.2}
+.page{display:none}.page.active{display:block}
+.con{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+.sec{padding:3rem 0}
+/* NAVBAR */
+.navbar{position:sticky;top:0;z-index:1000;background:rgba(18,18,18,.97);backdrop-filter:blur(10px);border-bottom:2px solid var(--orange);padding:.9rem 0;box-shadow:0 2px 20px rgba(255,107,0,.3)}
+.navbar .con{display:flex;align-items:center;gap:1.5rem}
+.nav-logo{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.4rem;cursor:pointer;flex-shrink:0}.nav-logo span{color:var(--orange)}
+.nav-links{display:flex;align-items:center;gap:.15rem;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{padding:.45rem .85rem;border-radius:8px;font-weight:600;font-size:.85rem;color:var(--lg);cursor:pointer;transition:all .2s;white-space:nowrap;font-family:'Montserrat',sans-serif;border-bottom:3px solid transparent}
+.nav-links a:hover,.nav-links a.active{color:var(--orange);background:rgba(255,107,0,.08);border-bottom-color:var(--orange)}
+.nav-r{display:flex;align-items:center;gap:.8rem;margin-left:auto}
+.sb{display:flex;align-items:center;background:var(--dark2);border:1px solid var(--gray);border-radius:50px;padding:.4rem 1rem;gap:.5rem;transition:border-color .2s}
+.sb:focus-within{border-color:var(--orange)}
+.sb input{background:none;border:none;outline:none;color:var(--wh);font-size:.85rem;width:130px}.sb input::placeholder{color:var(--lg)}
+.mtog{display:none;background:none;border:none;color:var(--wh);font-size:1.5rem;cursor:pointer}
+/* MOBILE NAV */
+.mnav{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.75)}
+.mnav.open{display:block}
+.mnav-in{position:absolute;right:0;top:0;bottom:0;width:260px;background:var(--dark);padding:1.5rem;display:flex;flex-direction:column;gap:.4rem}
+.mnav-in .cls{align-self:flex-end;background:none;border:none;color:var(--wh);font-size:1.8rem;cursor:pointer;margin-bottom:1rem}
+.mnav-in a{padding:.8rem 1rem;border-radius:8px;font-weight:500;color:var(--lg);transition:all .2s;cursor:pointer}
+.mnav-in a:hover,.mnav-in a.active{background:var(--gray);color:var(--orange)}
+/* HERO */
+.hero{position:relative;min-height:500px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(135deg,#1a0a00,var(--black) 60%)}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(255,107,0,.18),transparent 65%);pointer-events:none}
+.hero-bg{position:absolute;right:-2rem;top:50%;transform:translateY(-50%);font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(8rem,18vw,18rem);color:rgba(255,107,0,.04);user-select:none;white-space:nowrap}
+.hero .con{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;padding:3rem 1.5rem}
+.hero-tag{display:inline-block;background:var(--orange);color:var(--wh);font-family:'Montserrat',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;padding:.3rem .9rem;border-radius:50px;margin-bottom:.8rem}
+.hero-title{font-weight:900;font-size:clamp(1.8rem,4vw,3rem);margin-bottom:.8rem}.hero-title span{color:var(--orange)}
+.hero-desc{color:var(--lg);font-size:.95rem;margin-bottom:1.5rem;max-width:440px}
+.hero-acts{display:flex;gap:.8rem;flex-wrap:wrap}
+.hero-ball{font-size:clamp(7rem,13vw,12rem);animation:bnc 2s infinite ease-in-out;filter:drop-shadow(0 0 40px rgba(255,107,0,.5));text-align:center}
+@keyframes bnc{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+/* BTN */
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.65rem 1.4rem;border-radius:50px;font-family:'Montserrat',sans-serif;font-weight:600;font-size:.9rem;cursor:pointer;border:none;transition:all .25s;white-space:nowrap}
+.btn-p{background:var(--orange);color:var(--wh)}.btn-p:hover{background:var(--orange-dark);transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,107,0,.4)}
+.btn-o{background:transparent;color:var(--orange);border:2px solid var(--orange)}.btn-o:hover{background:var(--orange);color:var(--wh);transform:translateY(-2px)}
+.btn-g{background:var(--gray);color:var(--wh)}.btn-g:hover{background:var(--gray2)}
+/* STATS */
+.statsbar{background:var(--dark2);border-bottom:1px solid var(--gray);padding:.9rem 0}
+.statsbar .con{display:flex;justify-content:space-around;flex-wrap:wrap;gap:1rem}
+.snum{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.6rem;color:var(--orange)}
+.slbl{font-size:.78rem;color:var(--lg)}
+/* SECTION TITLE */
+.stitle{font-family:'Montserrat',sans-serif;font-size:clamp(1.1rem,2.5vw,1.6rem);font-weight:900;text-transform:uppercase;letter-spacing:1px;margin-bottom:1.3rem;display:flex;align-items:center;gap:.6rem}
+.stitle::before{content:'';width:5px;height:1.4em;background:var(--orange);border-radius:3px;flex-shrink:0}
+/* PAGE HERO */
+.phero{background:linear-gradient(180deg,rgba(255,107,0,.1),transparent);padding:2rem 0 1.2rem;border-bottom:1px solid var(--gray);margin-bottom:1.5rem}
+.phero h1{font-weight:900;font-size:clamp(1.5rem,3vw,2.3rem)}.phero p{color:var(--lg);font-size:.88rem;margin-top:.3rem}
+/* CHIPS */
+.chips{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.chip{padding:.35rem .9rem;border-radius:50px;font-size:.8rem;font-weight:600;cursor:pointer;border:1px solid var(--gray);background:var(--dark2);color:var(--lg);transition:all .2s;font-family:'Montserrat',sans-serif}
+.chip:hover,.chip.on{border-color:var(--orange);color:var(--orange);background:rgba(255,107,0,.1)}
+.sbar{margin-bottom:1rem}
+.sinput{width:100%;max-width:500px;background:var(--dark2);border:1px solid var(--gray);border-radius:10px;padding:.6rem 1rem;color:var(--wh);font-size:.9rem;font-family:'Inter',sans-serif;outline:none}
+.sinput:focus{border-color:var(--orange)}
+/* GRID */
+.g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem}
+/* CARD */
+.card{background:var(--card);border-radius:var(--rad);border:1px solid var(--gray);overflow:hidden;transition:.25s;cursor:pointer}
+.card:hover{border-color:var(--orange);transform:translateY(-4px);box-shadow:var(--sh)}
+.c-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;background:linear-gradient(135deg,var(--dark2),var(--gray));position:relative}
+.c-badge{display:inline-block;font-size:.65rem;font-family:'Montserrat',sans-serif;font-weight:700;padding:2px 8px;border-radius:20px;margin-bottom:6px;letter-spacing:.5px}
+.bn{background:#1a3a1a;color:#4caf50}.bb{background:#1a1a3a;color:#5b9bd5}
+.be{background:#2d1a00;color:var(--orange)}.bs{background:#2d2d00;color:#ffeb3b}
+.bp{background:#2d001a;color:#f06292}.ba{background:#1a2d2d;color:#4dd0e1}
+.bh{background:#1a0a2d;color:#ce93d8}.bd{background:#0d1a0d;color:#81c784}
+.lv-b{background:#4caf50;color:#fff}.lv-m{background:#ff9800;color:#fff}.lv-a{background:#e53935;color:#fff}
+.c-title{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.93rem;line-height:1.4;margin-bottom:5px}
+.c-sum{font-size:.8rem;color:var(--lg);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.c-body{padding:.9rem 1rem}
+.c-meta{display:flex;align-items:center;justify-content:space-between;margin-top:.6rem;font-size:.74rem;color:var(--lg)}
+.c-read{color:var(--orange);font-weight:600;font-size:.76rem}
+.glvl{position:absolute;top:.5rem;left:.5rem;padding:.18rem .5rem;border-radius:4px;font-size:.66rem;font-weight:700;text-transform:uppercase;font-family:'Montserrat',sans-serif}
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:3000;overflow-y:auto;padding:1.5rem 1rem}
+.modal-bg.open{display:flex;align-items:flex-start;justify-content:center}
+.modal{background:var(--dark);border-radius:16px;max-width:800px;width:100%;padding:2.5rem;border:1px solid var(--gray);margin:auto;position:relative}
+.modal-cls{position:absolute;top:1rem;right:1rem;background:var(--gray);border:none;color:var(--wh);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1.1rem;transition:background .2s;display:flex;align-items:center;justify-content:center}
+.modal-cls:hover{background:var(--orange)}
+.m-cat{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--orange);margin-bottom:.5rem}
+.modal h2{font-size:clamp(1.2rem,3vw,1.8rem);margin-bottom:.7rem;line-height:1.3;padding-right:2rem}
+.m-meta{font-size:.8rem;color:var(--lg);margin-bottom:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;padding-bottom:1rem;border-bottom:1px solid var(--gray)}
+.m-body{color:#d0d0d0;font-size:.93rem;line-height:1.9}
+.m-body p{margin-bottom:1rem}
+.m-body h3{font-family:'Montserrat',sans-serif;font-weight:700;color:var(--orange);margin:1.5rem 0 .6rem;font-size:1rem;border-left:3px solid var(--orange);padding-left:.6rem}
+.m-body h4{font-family:'Montserrat',sans-serif;font-weight:700;color:var(--wh);margin:1rem 0 .4rem;font-size:.92rem}
+.m-body ul,.m-body ol{padding-left:1.3rem;margin-bottom:1rem}
+.m-body ul li{margin-bottom:.4rem;list-style:disc}.m-body ol li{margin-bottom:.4rem;list-style:decimal}
+.m-body strong{color:var(--wh)}
+.m-body table{width:100%;border-collapse:collapse;margin-bottom:1rem;font-size:.85rem}
+.m-body th{background:var(--dark2);color:var(--orange);padding:.5rem .7rem;text-align:left;font-family:'Montserrat',sans-serif;font-size:.8rem}
+.m-body td{padding:.5rem .7rem;border-bottom:1px solid var(--gray);color:#ccc}
+.m-body tr:hover td{background:rgba(255,107,0,.04)}
+.m-body blockquote{border-left:3px solid var(--orange);padding:.5rem 1rem;background:rgba(255,107,0,.06);border-radius:0 6px 6px 0;margin-bottom:1rem;color:#ddd;font-style:italic}
+/* MATCH */
+.ml{display:flex;flex-direction:column;gap:.75rem}
+.mc{background:var(--card);border:1px solid var(--gray);border-radius:var(--rad);padding:1rem 1.4rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;transition:.2s}
+.mc:hover{border-color:var(--orange);box-shadow:var(--sh)}.mc.live{border-color:var(--orange);background:rgba(255,107,0,.06)}
+.team{display:flex;align-items:center;gap:.75rem}.team.aw{flex-direction:row-reverse;text-align:right}
+.tlog{width:42px;height:42px;border-radius:50%;background:var(--gray);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;border:2px solid var(--gray2)}
+.tnm{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.9rem}.tlg{font-size:.7rem;color:var(--lg)}
+.sc{display:flex;flex-direction:column;align-items:center;gap:.15rem;min-width:95px}
+.sco{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.8rem;letter-spacing:3px;color:var(--orange)}
+.mt{font-size:.75rem;color:var(--lg);text-align:center}
+.lbdg{background:#e53935;color:#fff;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:.1rem .45rem;border-radius:4px;animation:pls 1.5s infinite}
+@keyframes pls{0%,100%{opacity:1}50%{opacity:.4}}
+.bdt{font-size:.75rem;padding:.25rem .7rem;border-radius:6px;background:var(--gray);color:var(--lg);border:none;cursor:pointer;transition:all .2s;margin-top:.25rem}
+.bdt:hover{background:var(--orange);color:var(--wh)}
+.mdet{display:none;padding:.8rem;margin-top:.6rem;background:var(--dark2);border-radius:8px;border-top:1px solid var(--gray)}
+.qr{display:grid;grid-template-columns:auto repeat(4,1fr) auto;gap:.4rem;text-align:center;font-size:.78rem;align-items:center}
+.ql{font-weight:700;color:var(--lg);font-size:.68rem}.qv{font-family:'Montserrat',sans-serif;font-weight:700}
+.dh{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:1px;color:var(--orange);padding:.4rem 0;margin-top:1.3rem;border-bottom:1px solid var(--gray);margin-bottom:.6rem}
+/* TEAM */
+.ttabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.ttab{padding:.45rem 1rem;border-radius:8px;background:var(--dark2);border:1px solid var(--gray);color:var(--lg);font-family:'Montserrat',sans-serif;font-weight:600;font-size:.8rem;cursor:pointer;transition:all .2s}
+.ttab:hover,.ttab.on{background:var(--orange);border-color:var(--orange);color:var(--wh)}
+.tbox{background:var(--card);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1.3rem;display:flex;align-items:center;gap:1rem;border:1px solid var(--gray)}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem}
+.pc{background:var(--card);border-radius:var(--rad);border:1px solid var(--gray);text-align:center;padding:1rem .5rem;transition:.25s}
+.pc:hover{transform:translateY(-3px);border-color:var(--orange)}
+.pav{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--orange),#cc5500);margin:0 auto .7rem;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:white}
+.pnm{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.85rem;margin-bottom:.2rem}
+.pps{font-size:.72rem;color:var(--orange);font-weight:600}.pst{font-size:.7rem;color:var(--lg);margin-top:.3rem}
+/* FOOTER */
+footer{background:var(--dark);border-top:1px solid var(--gray);padding:2.5rem 0 1.5rem;margin-top:3rem}
+.fin{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem;margin-bottom:1.5rem}
+.fbr p{font-size:.85rem;color:var(--lg);max-width:260px;line-height:1.7}
+.fcol h4{font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:.8rem}
+.fcol li{margin-bottom:.4rem}.fcol a{color:var(--lg);font-size:.84rem;cursor:pointer}.fcol a:hover{color:var(--orange)}
+.fbot{border-top:1px solid var(--gray);padding-top:.8rem;display:flex;justify-content:space-between;font-size:.78rem;color:var(--lg)}
+/* LOG */
+#logt{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;background:var(--orange);color:white;border:none;border-radius:50px;padding:.6rem 1.2rem;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.85rem;cursor:pointer;box-shadow:0 4px 20px rgba(255,107,0,.5);transition:all .2s}
+#logt:hover{background:var(--orange-dark);transform:translateY(-2px)}
+#logp{position:fixed;bottom:4.5rem;right:1.5rem;z-index:9998;width:360px;max-height:340px;background:#0d0d0d;border:1px solid var(--orange);border-radius:12px;display:none;flex-direction:column;box-shadow:0 8px 40px rgba(0,0,0,.7);overflow:hidden}
+#logp.open{display:flex}
+#logh{display:flex;align-items:center;justify-content:space-between;padding:.7rem 1rem;background:var(--dark2);border-bottom:1px solid var(--gray)}
+#logh span{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.85rem;color:var(--orange)}
+#logcl{background:none;border:1px solid var(--gray);color:var(--lg);font-size:.72rem;padding:.2rem .6rem;border-radius:4px;cursor:pointer}
+#logcl:hover{border-color:var(--orange);color:var(--orange)}
+#logb{flex:1;overflow-y:auto;padding:.8rem 1rem;font-family:'Courier New',monospace;font-size:.76rem;display:flex;flex-direction:column;gap:.25rem}
+#logb::-webkit-scrollbar{width:4px}#logb::-webkit-scrollbar-thumb{background:var(--gray2);border-radius:2px}
+.le{display:flex;gap:.5rem;padding:.3rem .4rem;border-radius:4px;border-left:3px solid transparent}
+.le.nav{border-left-color:var(--orange);background:rgba(255,107,0,.05)}
+.le.act{border-left-color:#2196f3;background:rgba(33,150,243,.05)}
+.le.srch{border-left-color:#9c27b0;background:rgba(156,39,176,.05)}
+.lt{color:var(--lg);font-size:.68rem;white-space:nowrap;flex-shrink:0;margin-top:1px}.lm{color:var(--wh);word-break:break-word;font-size:.74rem}
+.lempty{color:var(--gray2);font-style:italic;text-align:center;padding:1rem}
+/* FORUM */
+.fnote{background:rgba(255,107,0,.08);border:1px solid rgba(255,107,0,.3);border-radius:10px;padding:.7rem 1rem;font-size:.84rem;color:#ddd;margin-bottom:1.2rem}
+.fcard .c-body{padding:1.1rem 1.2rem}
+.fbar{display:flex;height:9px;border-radius:6px;overflow:hidden;background:var(--gray);margin-top:.8rem}
+.fbar-a{background:var(--orange);transition:width .4s}.fbar-b{background:#2f80ed;transition:width .4s}
+.fbar-l{display:flex;justify-content:space-between;gap:.5rem;font-size:.74rem;margin-top:.35rem;font-weight:600}
+.fa{color:var(--orange)}.fb{color:#5b9bf5}
+.ftopic{background:var(--card);border:1px solid var(--gray);border-radius:14px;padding:1.5rem}
+.fvotes{display:grid;grid-template-columns:1fr auto 1fr;gap:.8rem;align-items:center}
+.fvote{padding:.85rem 1rem;border-radius:12px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.92rem;cursor:pointer;background:var(--dark2);border:2px solid var(--gray);transition:all .2s;color:var(--wh)}
+.fvote.fa:hover,.fvote.fa.on{border-color:var(--orange);background:rgba(255,107,0,.15);color:var(--orange)}
+.fvote.fb:hover,.fvote.fb.on{border-color:#2f80ed;background:rgba(47,128,237,.15);color:#5b9bf5}
+.fvote:disabled{opacity:.55;cursor:not-allowed}
+.fvs{font-family:'Montserrat',sans-serif;font-weight:900;color:var(--lg)}
+.fform{margin-top:1.2rem;background:var(--card);border:1px solid var(--gray);border-radius:14px;padding:1rem}
+.fform textarea{max-width:none;resize:vertical;min-height:80px;line-height:1.5}
+.flist{display:flex;flex-direction:column;gap:.7rem}
+.fcm{display:flex;gap:.8rem;background:var(--card);border:1px solid var(--gray);border-radius:12px;padding:.9rem 1rem}
+.fav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--orange),#cc5500);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;overflow:hidden}
+.fav.anon{background:var(--gray2);color:var(--lg)}
+.fanon{display:flex;align-items:center;gap:.4rem;font-size:.82rem;color:var(--lg);cursor:pointer;user-select:none}.fanon input{accent-color:var(--orange);width:16px;height:16px}
+.fav img{width:100%;height:100%;object-fit:cover}
+.fhd{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.86rem}
+.fside{font-size:.66rem;font-weight:700;padding:1px 8px;border-radius:20px;font-family:'Montserrat',sans-serif}
+.fside.fa{background:rgba(255,107,0,.15)}.fside.fb{background:rgba(47,128,237,.15)}
+.ftx{font-size:.9rem;color:#ddd;margin:.3rem 0 .4rem;white-space:pre-wrap;word-break:break-word}
+.fact{display:flex;gap:.4rem}
+.flk{background:var(--dark2);border:1px solid var(--gray);color:var(--lg);border-radius:20px;padding:.2rem .7rem;font-size:.76rem;cursor:pointer;transition:all .2s}
+.flk:hover:not(:disabled),.flk.on{border-color:var(--orange);color:var(--wh)}.flk:disabled{cursor:default;opacity:.7}
+#fToast{position:fixed;left:50%;bottom:5rem;transform:translateX(-50%) translateY(20px);background:#333;color:#fff;padding:.6rem 1.1rem;border-radius:10px;font-size:.85rem;opacity:0;pointer-events:none;transition:all .3s;z-index:9999;max-width:calc(100vw - 2rem);text-align:center}
+#fToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:768px){.fvotes{grid-template-columns:1fr}.fvs{text-align:center}}
+@media(max-width:900px){.hero .con{grid-template-columns:1fr;text-align:center}.hero-acts{justify-content:center}.hero-ball{display:none}.fin{grid-template-columns:1fr 1fr}.fin .fbr{grid-column:1/-1}}
+@media(max-width:768px){.nav-links{display:none}.mtog{display:block}.sb{display:none}.g3{grid-template-columns:1fr}.mc{grid-template-columns:1fr;text-align:center}.team.aw{flex-direction:row}.sc{order:-1}.sco{font-size:1.4rem}.pg{grid-template-columns:repeat(2,1fr)}.fin{grid-template-columns:1fr}.fbot{flex-direction:column;gap:.3rem;text-align:center}#logp{width:calc(100vw - 2rem);right:1rem}}
+</style>
+</head>
+<body>
+<nav class="navbar"><div class="con">
+  <div class="nav-logo" onclick="gp('home')">🏀 Hoop<span>VN</span></div>
+  <ul class="nav-links">
+    <li><a onclick="gp('home')" data-p="home" class="active">🏠 Trang chủ</a></li>
+    <li><a onclick="gp('hl')" data-p="hl">⚡ Highlight</a></li>
+    <li><a onclick="gp('news')" data-p="news">📰 Tin tức</a></li>
+    <li><a onclick="gp('guide')" data-p="guide">📚 Kỹ thuật</a></li>
+    <li><a onclick="gp('sch')" data-p="sch">📅 Lịch thi đấu</a></li>
+    <li><a onclick="gp('roster')" data-p="roster">👥 Đội hình</a></li>
+    <li><a onclick="gp('forum')" data-p="forum">💬 Diễn đàn</a></li>
+  </ul>
+  <div class="nav-r">
+    <div class="sb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" placeholder="Tìm kiếm..." id="gSearch" oninput="globalSearch()"/></div>
+    <button class="mtog" onclick="document.querySelector('.mnav').classList.add('open')">☰</button>
+  </div>
+</div></nav>
+<div class="mnav"><div class="mnav-in">
+  <button class="cls" onclick="document.querySelector('.mnav').classList.remove('open')">✕</button>
+  <a onclick="gp('home');document.querySelector('.mnav').classList.remove('open')">🏠 Trang chủ</a>
+  <a onclick="gp('hl');document.querySelector('.mnav').classList.remove('open')">⚡ Highlight</a>
+  <a onclick="gp('news');document.querySelector('.mnav').classList.remove('open')">📰 Tin tức</a>
+  <a onclick="gp('guide');document.querySelector('.mnav').classList.remove('open')">📚 Kỹ thuật</a>
+  <a onclick="gp('sch');document.querySelector('.mnav').classList.remove('open')">📅 Lịch thi đấu</a>
+  <a onclick="gp('roster');document.querySelector('.mnav').classList.remove('open')">👥 Đội hình</a>
+  <a onclick="gp('forum');document.querySelector('.mnav').classList.remove('open')">💬 Diễn đàn</a>
+</div></div>
+<div class="modal-bg" id="M" onclick="if(event.target===this)closeM()"><div class="modal"><button class="modal-cls" onclick="closeM()">✕</button><div id="Mi"></div></div></div>
+<button id="logt" onclick="document.getElementById('logp').classList.toggle('open')">📋 Log</button>
+<div id="logp"><div id="logh"><span>📋 Activity Log</span><button id="logcl" onclick="document.getElementById('logb').innerHTML='<div class=\'lempty\'>Đã xóa...</div>'">Xóa</button></div><div id="logb"><div class="lempty">Chưa có hoạt động...</div></div></div>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <section class="hero"><div class="hero-bg">BASKETBALL</div><div class="con">
+    <div><span class="hero-tag">🔥 Bóng Rổ Việt Nam</span>
+    <h1 class="hero-title">Tổng hợp mọi<br><span>Highlight & Tin Tức</span><br>Bóng Rổ!</h1>
+    <p class="hero-desc">Highlight pha bóng đẹp, tin tức nóng hổi, kỹ thuật chuyên sâu và lịch thi đấu NBL Vietnam, NBA, EuroLeague.</p>
+    <div class="hero-acts"><button class="btn btn-p" onclick="gp('hl')">⚡ Xem Highlight</button><button class="btn btn-o" onclick="gp('sch')">📅 Lịch thi đấu</button></div></div>
+    <div style="display:flex;justify-content:center;align-items:center"><div class="hero-ball">🏀</div></div>
+  </div></section>
+  <div class="statsbar"><div class="con"><div style="display:flex;justify-content:space-around;flex-wrap:wrap;gap:1rem">
+    <div style="text-align:center"><div class="snum">60+</div><div class="slbl">Highlight</div></div>
+    <div style="text-align:center"><div class="snum">60+</div><div class="slbl">Tin tức</div></div>
+    <div style="text-align:center"><div class="snum">60+</div><div class="slbl">Kỹ thuật</div></div>
+    <div style="text-align:center"><div class="snum">25+</div><div class="slbl">Trận đấu</div></div>
+    <div style="text-align:center"><div class="snum">12</div><div class="slbl">Đội bóng</div></div>
+  </div></div></div>
+  <section class="sec"><div class="con">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.3rem;flex-wrap:wrap;gap:.8rem">
+      <h2 class="stitle" style="margin-bottom:0">⚡ Highlight Nổi Bật</h2>
+      <button class="btn btn-o" style="font-size:.82rem" onclick="gp('hl')">Xem tất cả →</button>
+    </div>
+    <div class="g3" id="homeHL"></div>
+  </div></section>
+  <section class="sec" style="background:var(--dark2);padding-top:2.5rem;padding-bottom:2.5rem"><div class="con">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.3rem;flex-wrap:wrap;gap:.8rem">
+      <h2 class="stitle" style="margin-bottom:0">📰 Tin Tức Mới Nhất</h2>
+      <button class="btn btn-o" style="font-size:.82rem" onclick="gp('news')">Xem tất cả →</button>
+    </div>
+    <div class="g3" id="homeNews"></div>
+  </div></section>
+  <section class="sec"><div class="con">
+    <div style="background:linear-gradient(135deg,rgba(255,107,0,.15),rgba(255,107,0,.05));border:1px solid rgba(255,107,0,.3);border-radius:16px;padding:2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem">
+      <div><h2 style="font-size:1.4rem;margin-bottom:.4rem">Học bóng rổ từ cơ bản đến nâng cao 🏀</h2><p style="color:var(--lg)">Bài kỹ thuật chi tiết: dribble, ném rổ, phòng thủ, chiến thuật.</p></div>
+      <button class="btn btn-p" onclick="gp('guide')">Học ngay →</button>
+    </div>
+    <div style="margin-top:1.2rem;background:linear-gradient(135deg,rgba(47,128,237,.15),rgba(47,128,237,.04));border:1px solid rgba(47,128,237,.35);border-radius:16px;padding:2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem">
+      <div><h2 style="font-size:1.4rem;margin-bottom:.4rem">Diễn đàn tranh cãi bóng rổ 💬</h2><p style="color:var(--lg)">Jordan hay LeBron? 3 điểm có làm bóng rổ nhàm chán? Chọn phe và nêu quan điểm của bạn.</p></div>
+      <button class="btn btn-p" onclick="gp('forum')">Tham gia ngay →</button>
+    </div>
+  </div></section>
+  <footer><div class="con"><div class="fin">
+    <div class="fbr"><div class="nav-logo" style="margin-bottom:.7rem" onclick="gp('home')">🏀 Hoop<span>VN</span></div><p>Website bóng rổ dành cho người hâm mộ Việt Nam. Cập nhật highlight, tin tức, kỹ thuật và lịch thi đấu.</p></div>
+    <div class="fcol"><h4>Trang</h4><ul><li><a onclick="gp('hl')">⚡ Highlight</a></li><li><a onclick="gp('news')">📰 Tin tức</a></li><li><a onclick="gp('guide')">📚 Kỹ thuật</a></li><li><a onclick="gp('sch')">📅 Lịch thi đấu</a></li><li><a onclick="gp('roster')">👥 Đội hình</a></li><li><a onclick="gp('forum')">💬 Diễn đàn</a></li></ul></div>
+    <div class="fcol"><h4>Liên hệ</h4><ul><li><a>📧 hoopvn@email.com</a></li><li><a>📘 Facebook</a></li><li><a>📺 YouTube</a></li><li><a>🐦 Twitter</a></li></ul></div>
+  </div><div class="fbot"><span>© 2025 HoopVN – Nhóm 4, Lớp 10.3</span><span>Made with ❤️</span></div></div></footer>
+</div>
+<!-- HIGHLIGHT PAGE -->
+<div id="page-hl" class="page"><div class="phero"><div class="con"><h1>⚡ Highlight <span style="color:var(--orange)">Pha Bóng Đẹp</span></h1><p>Bài viết highlight chi tiết – nhấn vào để đọc mô tả đầy đủ pha bóng</p></div></div>
+<div class="con"><div class="chips" id="hlLeague"></div><div class="chips" id="hlType"></div><div class="g3" id="hlGrid"></div></div></div>
+<!-- NEWS PAGE -->
+<div id="page-news" class="page"><div class="phero"><div class="con"><h1>📰 Tin Tức <span style="color:var(--orange)">Bóng Rổ</span></h1><p>Tin tức NBL Vietnam, NBA, EuroLeague, học sinh và phân tích chuyên sâu</p></div></div>
+<div class="con"><div class="sbar"><input class="sinput" id="newsSearch" placeholder="🔍 Tìm kiếm tin tức..." oninput="renderNews()"/></div><div class="chips" id="newsCat"></div><div class="g3" id="newsGrid"></div></div></div>
+<!-- GUIDE PAGE -->
+<div id="page-guide" class="page"><div class="phero"><div class="con"><h1>📚 Hướng Dẫn <span style="color:var(--orange)">Kỹ Thuật</span></h1><p>Bài học từ cơ bản đến nâng cao – nhấn để đọc hướng dẫn chi tiết từng bước</p></div></div>
+<div class="con"><div class="chips" id="guideLvl"></div><div class="chips" id="guideTopic"></div><div class="g3" id="guideGrid"></div></div></div>
+<!-- SCHEDULE PAGE -->
+<div id="page-sch" class="page"><div class="phero"><div class="con"><h1>📅 Lịch Thi Đấu & <span style="color:var(--orange)">Tỷ Số</span></h1><p>Trận đấu NBL Vietnam, NBA, EuroLeague – lọc theo trạng thái và giải đấu</p></div></div>
+<div class="con"><div class="chips" id="schStatus"></div><div class="chips" id="schLeague"></div><div id="schList"></div></div></div>
+<!-- FORUM PAGE -->
+<div id="page-forum" class="page"><div class="phero"><div class="con"><h1>💬 Diễn Đàn <span style="color:var(--orange)">Tranh Cãi</span></h1><p>Chọn phe, bình luận và thích quan điểm hay – những chủ đề gây tranh cãi nhất trong làng bóng rổ</p></div></div>
+<div class="con" id="forumRoot"></div></div>
+<div id="fToast"></div>
+<!-- ROSTER PAGE -->
+<div id="page-roster" class="page"><div class="phero"><div class="con"><h1>👥 Đội Hình <span style="color:var(--orange)">Các CLB</span></h1><p>12 đội bóng NBL Vietnam, NBA, EuroLeague – lọc theo giải và chọn đội</p></div></div>
+<div class="con"><div class="chips" id="rosterLeague"></div><div class="ttabs" id="teamTabs"></div><div id="teamInfo"></div><div class="pg" id="rosterGrid"></div></div></div>
+
+<script>
+
+// ===================== HIGHLIGHT DATA =====================
+const HL = [
+{id:1,icon:'🏀',league:'NBA',type:'Dunk',date:'15/01/2025',
+title:'LeBron James – Alley-Oop Slam Dunk Kinh Điển Ở Tuổi 40',
+summary:'Pha alley-oop kết hợp với Anthony Davis khiến 20.000 khán giả Crypto.com Arena phát cuồng.',
+content:`
+<h3>Bối cảnh trận đấu</h3>
+<p>Đêm 15/01/2025, Los Angeles Lakers tiếp đón Golden State Warriors tại Crypto.com Arena trong trận đấu mang tính quyết định cho vị trí top 6 miền Tây. Lakers đang dẫn 87-81 ở đầu hiệp 4 nhưng Warriors bắt đầu phản công mạnh mẽ với loạt 3 điểm liên tiếp từ Stephen Curry. Bầu không khí sân đấu trở nên cực kỳ căng thẳng khi cách biệt chỉ còn 3 điểm.</p>
+<h3>Diễn biến pha bóng</h3>
+<p>Phút 32:14, Lakers cầm bóng sau khi Warriors miss cú ném 3 điểm. Anthony Davis bắt bóng rebound ở vạch cuối sân trái và ngay lập tức nhìn thấy LeBron James đang bắt đầu sprint từ khu vực giữa sân về phía rổ. Đây là kiểu đọc game mà chỉ những cầu thủ chơi cùng nhau nhiều năm mới có thể thực hiện một cách bản năng như vậy.</p>
+<p>LeBron tăng tốc với những bước chân dài, vượt qua Draymond Green đang cố gắng cản đường. Khi đến khu vực ném phạt, anh bắt đầu nhảy bật từ chân phải. Đúng lúc đó, Davis tung cú lob hoàn hảo – không quá cao, không quá thấp – chính xác đến từng centimet phía trên vành rổ bên phải.</p>
+<p>LeBron bắt bóng ở độ cao ước tính 3.2m so với mặt đất, cánh tay phải duỗi thẳng hoàn toàn, nắm chặt bóng và đập xuống với toàn bộ sức mạnh của cơ thể 113kg. Vành rổ rung lên. Âm thanh "BANG" vang vọng khắp sân. Cả 20.000 khán giả đứng bật dậy trong cùng một lúc.</p>
+<h3>Phân tích kỹ thuật</h3>
+<p>Điều khiến pha bóng này đặc biệt không chỉ là độ cao hay sức mạnh mà là <strong>timing hoàn hảo</strong>. LeBron đã đọc được ý định của Davis trước khi bóng rời tay. Đây là kết quả của hàng nghìn giờ tập luyện cùng nhau.</p>
+<ul>
+<li><strong>Góc tiếp cận:</strong> LeBron đến từ góc 45 độ tay phải – góc lý tưởng nhất cho alley-oop vì tạo momentum tốt nhất</li>
+<li><strong>Điểm bật nhảy:</strong> Cách vạch ném phạt 1.2m – xa hơn thông thường, cho thấy tốc độ tiếp cận cực cao</li>
+<li><strong>Thời gian trên không:</strong> 0.6 giây – đủ để bắt bóng và hoàn thành dunk chắc chắn</li>
+<li><strong>Lực tác động:</strong> Ước tính 890N – đủ để rung chuyển toàn bộ bảng rổ</li>
+</ul>
+<h3>Phản ứng từ khắp nơi</h3>
+<p>Bình luận viên huyền thoại Mike Breen hét lên câu cửa miệng nổi tiếng: <em>"BANG! BANG! BANG!"</em> ba lần liên tiếp – điều hiếm khi xảy ra. HLV JJ Redick đứng bật dậy, tay nắm chặt, gật đầu mạnh. Ngay cả các cầu thủ Warriors trên ghế dự bị cũng không giấu được sự kinh ngạc.</p>
+<p>Trên mạng xã hội, clip được chia sẻ hơn 5 triệu lần trong vòng 24 giờ. Cựu cầu thủ Shaquille O'Neal bình luận: <em>"Tôi chơi 19 mùa NBA và tôi chưa bao giờ thấy một cầu thủ 40 tuổi làm điều đó. LeBron không phải người – anh ấy là robot."</em></p>
+<h3>Thống kê & Ý nghĩa</h3>
+<table><tr><th>Danh mục</th><th>Số liệu</th></tr>
+<tr><td>Điểm LeBron</td><td>28 điểm (10/18 FG)</td></tr>
+<tr><td>Rebounds</td><td>7 rebounds</td></tr>
+<tr><td>Assists</td><td>9 assists</td></tr>
+<tr><td>Kết quả trận</td><td>Lakers thắng 118-105</td></tr>
+<tr><td>Ý nghĩa</td><td>Lakers vào top 4 miền Tây</td></tr></table>
+<blockquote>"Tôi không nghĩ về tuổi tác khi đang chơi bóng. Khi Davis tung bóng lên, cơ thể tôi tự động làm những gì cần làm." – LeBron James sau trận đấu</blockquote>`},
+
+{id:2,icon:'🎯',league:'NBL Vietnam',type:'3-Point',date:'20/01/2025',
+title:'Nguyễn Duy Hùng – Fadeaway 3 Điểm Quyết Định Trận Derby Bắc Nam',
+summary:'Còn 1 giây, thua 2 điểm, Hùng thực hiện cú fadeaway 6.75m không tưởng giúp Heat ngược dòng.',
+content:`
+<h3>Bối cảnh trận đấu</h3>
+<p>Trận đấu giữa Saigon Heat và Hanoi Buffaloes trong vòng 12 NBL Vietnam 2025 được mệnh danh là <strong>"Derby Bắc Nam"</strong> – trận đấu được mong chờ nhất mùa giải. Nhà thi đấu Phú Thọ kín chỗ với 4.500 khán giả, không khí như một trận chung kết thực sự.</p>
+<p>Cả trận đấu diễn ra cực kỳ kịch tính với 8 lần đổi ngôi dẫn điểm. Đến giây cuối cùng, Buffaloes dẫn 88-86 và đang chuẩn bị ăn mừng chiến thắng trên sân khách.</p>
+<h3>Diễn biến pha bóng</h3>
+<p>Sau timeout cuối cùng của Heat, bóng được inbound từ vạch cuối sân. Nguyễn Duy Hùng nhận bóng ở giữa sân với đồng hồ chỉ 4 giây. Toàn bộ khán giả đứng dậy, tiếng hét át cả tiếng còi trọng tài.</p>
+<p>Hùng dribble nhanh hai bước về phía trái, hậu vệ Buffaloes Đinh Thanh Liêm áp sát chặt chẽ. Còn 2 giây, Hùng thực hiện crossover cực nhanh sang tay trái rồi bất ngờ step-back ra sau, tạo khoảng cách 60cm với người phòng thủ. Tư thế hoàn toàn không thuận – bóng ở tay trái, người nghiêng về phía sau, góc ném từ vị trí top-of-the-key hơi lệch trái khoảng 15 độ, khoảng cách 6.75m.</p>
+<p>Bóng bay theo đường parabol cao và dài. Còi hết giờ vang lên khi bóng đang trên không. Một giây im lặng tuyệt đối. Rồi bóng chạm vào vành phía sau và rơi gọn vào rổ. Heat thắng 89-88.</p>
+<h3>Phân tích kỹ thuật</h3>
+<ul>
+<li><strong>Khoảng cách:</strong> 6.75m – xa hơn vạch 3 điểm chuẩn 0cm (đúng vạch)</li>
+<li><strong>Tư thế fadeaway:</strong> Người nghiêng 20 độ về phía sau – giảm độ chính xác nhưng không thể bị block</li>
+<li><strong>Thời điểm thả bóng:</strong> Khi người đang ở điểm cao nhất của fadeaway – tối ưu hóa arc của bóng</li>
+<li><strong>Áp lực tâm lý:</strong> Đây là cú ném quan trọng nhất của mùa giải đến thời điểm đó</li>
+</ul>
+<h3>Phản ứng</h3>
+<p>Hùng ôm mặt và quỳ xuống sân ngay khi bóng vào rổ. Đồng đội ùa ra từ ghế dự bị, tạo thành đống người ăn mừng giữa sân. HLV Saigon Heat Kevin Yurkus không kiềm được xúc động, đứng im nhìn với đôi mắt đỏ hoe.</p>
+<blockquote>"Tôi không nghĩ, tôi chỉ ném. Khi bóng vào rổ, đó là khoảnh khắc tôi sẽ nhớ mãi trong cuộc đời." – Nguyễn Duy Hùng</blockquote>
+<table><tr><th>Thống kê Hùng</th><th>Số liệu</th></tr>
+<tr><td>Điểm</td><td>24 điểm</td></tr><tr><td>3-Point</td><td>5/9 (56%)</td></tr>
+<tr><td>Assists</td><td>5 assists</td></tr><tr><td>Kết quả</td><td>Heat thắng 89-88</td></tr></table>`},
+
+{id:3,icon:'🦄',league:'NBA',type:'Triple-Double',date:'18/01/2025',
+title:'Nikola Jokić – Triple-Double Huyền Thoại 35-15-12 Trước Boston',
+summary:'The Joker ghi 35 điểm, 15 rebounds, 12 assists – màn trình diễn được ví như Mozart chơi bóng rổ.',
+content:`
+<h3>Bối cảnh</h3>
+<p>Denver Nuggets vs Boston Celtics – cuộc đối đầu giữa hai ứng viên vô địch NBA tại Altitude Arena. Đây là lần tái ngộ của hai đội sau trận chung kết NBA 2023 huyền thoại. Cả sân kín chỗ 19.500 người, không khí tuyển đấu playoffs.</p>
+<h3>Màn trình diễn của "The Joker"</h3>
+<p>Nikola Jokić không có những khoảnh khắc làm khán giả "wow" như Giannis hay Zion. Anh làm khán giả <strong>há hốc mồm vì không thể hiểu nổi</strong> những gì đang diễn ra. Mỗi đường chuyền đều như được tính toán bằng máy tính, mỗi cú ném đều từ position mà bình thường không ai dám nghĩ đến.</p>
+<p>Highlight của trận là pha no-look pass phía sau lưng cho Aaron Gordon trong khi đang bị double-team ở khu vực sơn. Jokić giả vờ quay sang trái, rồi đột ngột đưa bóng ra sau lưng sang phải – chính xác đến từng centimet vào tay Gordon đang thoát ra từ baseline. Gordon dunk hoàn thành pha bóng. Cả sân đứng dậy không phải vì Jokić ghi điểm mà vì họ không thể tin vào mắt mình.</p>
+<h3>Những pha bóng tiêu biểu trong trận</h3>
+<ul>
+<li><strong>Hiệp 1:</strong> Hook shot tay trái từ 5m qua mặt Kristaps Porziņģis – cú ném bị coi là "impossible angle"</li>
+<li><strong>Hiệp 2:</strong> Full-court outlet pass cho Jamal Murray layup – thời gian thực hiện chỉ 0.8 giây</li>
+<li><strong>Hiệp 3:</strong> No-look pass phía sau lưng cho Aaron Gordon đã đề cập ở trên</li>
+<li><strong>Hiệp 4:</strong> Fadeaway 2 điểm qua Al Horford ở giây 38 – bóng chạm vào vành 4 lần trước khi vào</li>
+<li><strong>Overtime:</strong> Free throw quyết định với áp lực tối đa – 2/2 bình thản như đang tập</li>
+</ul>
+<h3>Phân tích kỹ thuật của Jokić</h3>
+<p>Điều khiến Jokić khác biệt với mọi center trước đây là <strong>vision</strong> – khả năng nhìn thấy toàn bộ sân như từ trên cao. Nghiên cứu của ESPN Stats cho thấy Jokić nhìn lên trung bình 2.3 lần/giây trong khi cầm bóng, so với mức trung bình 1.1 của các center khác.</p>
+<table><tr><th>Thống kê</th><th>Jokić</th><th>TB Center NBA</th></tr>
+<tr><td>Điểm</td><td>35</td><td>14.2</td></tr>
+<tr><td>Rebounds</td><td>15</td><td>8.3</td></tr>
+<tr><td>Assists</td><td>12</td><td>2.1</td></tr>
+<tr><td>Turnovers</td><td>1</td><td>2.8</td></tr></table>
+<blockquote>"Nikola Jokić là cầu thủ giỏi nhất trong lịch sử bóng rổ. Không phải một trong những cầu thủ giỏi nhất – là cầu thủ giỏi nhất." – HLV Michael Malone</blockquote>`},
+
+{id:4,icon:'🛡️',league:'NBL Vietnam',type:'Block',date:'22/01/2025',
+title:'Trần Đăng Khoa – 6 Lần Chắn Bóng Lập Kỷ Lục NBL Vietnam',
+summary:'Trung tâm cao 2m05 của Cantho Catfish thống trị hoàn toàn khu vực sơn với 6 block trong 1 trận.',
+content:`
+<h3>Bối cảnh</h3>
+<p>Cantho Catfish gặp Thang Long Warriors trong vòng 13 NBL Vietnam 2025 tại Cần Thơ. Warriors đến với phong độ tốt nhưng hoàn toàn không chuẩn bị trước "bức tường thành" mang tên Trần Đăng Khoa.</p>
+<h3>6 Pha Chắn Bóng Đáng Nhớ</h3>
+<p><strong>Block 1 – Phút 8:</strong> Đinh Thanh Liêm của Warriors dribble vào paint và tung cú layup tay phải. Khoa từ phía sau nhảy lên, bàn tay chặn bóng cleanly không phạm lỗi. Bóng bật ra và Catfish phản công ngay lập tức.</p>
+<p><strong>Block 2 – Phút 15:</strong> Ngoại binh Marcus Williams của Warriors cao 2m – một trong những trung phong mạnh nhất NBL Vietnam – bật nhảy dunk từ đường lăn vào. Khoa cũng bật nhảy từ góc khác, tay chặn bóng cách vành rổ chỉ 15cm. Cả sân im lặng trong 2 giây rồi vỡ òa.</p>
+<p><strong>Block 3 – Phút 24:</strong> Pha double-team với đồng đội. Khoa chắn bóng từ phía trên, đồng đội lấy bóng và Catfish phản công 3 điểm ngay sau đó. Chuỗi 5-0 từ một pha block duy nhất.</p>
+<p><strong>Block 4 – Phút 31:</strong> Nguyễn Huỳnh Phú Vinh của Warriors tung cú mid-range jumper từ khoảng cách 4m. Khoa rotate từ phía đối diện, tay cao che khuất hoàn toàn đường nhìn của Vinh. Bóng chạm tay và lệch ra ngoài.</p>
+<p><strong>Block 5 – Phút 38:</strong> Đây là block đặc biệt nhất – Khoa chắn bóng 2 lần liên tiếp trong cùng một possession. Bóng bật lại cho Warriors, họ tung cú ném thứ hai, Khoa vẫn kịp nhảy lên chặn bóng lần nữa trước khi trọng tài thổi 24 giây.</p>
+<p><strong>Block 6 – Phút 42:</strong> Timeout chiến thuật cuối trận. Warriors cần 3 điểm để gỡ hòa. Marcus Williams nhận bóng ở low post, pump fake một lần nhưng Khoa không rời chân. Khi Williams thực sự bật nhảy, Khoa chắn bóng lần thứ 6 và trận đấu kết thúc.</p>
+<table><tr><th>Thống kê Khoa</th><th>Số liệu</th></tr>
+<tr><td>Điểm</td><td>18 điểm</td></tr><tr><td>Rebounds</td><td>12 rebounds</td></tr>
+<tr><td>Blocks</td><td>6 blocks (kỷ lục NBL 2025)</td></tr><tr><td>Kết quả</td><td>Catfish thắng 97-84</td></tr></table>`},
+
+{id:5,icon:'⚡',league:'NBA',type:'Layup',date:'25/01/2025',
+title:'Giannis Antetokounmpo – Eurostep Vượt 2 Hậu Vệ Không Thể Tin',
+summary:'The Greek Freak dùng eurostep dài 2.3m qua mặt Bam Adebayo và Jimmy Butler cùng lúc.',
+content:`
+<h3>Bối cảnh</h3>
+<p>Milwaukee Bucks vs Miami Heat, trận đấu play-in tại Fiserv Forum. Bucks cần thắng để giữ suất playoff. Phút 38, Heat dẫn 97-94 và đang chơi zone defense 2-3 – chiến thuật được thiết kế đặc biệt để chặn Giannis.</p>
+<h3>Pha Bóng</h3>
+<p>Giannis nhận bóng ở khu vực elbow phải từ Damian Lillard. Với tốc độ 28km/h – nhanh nhất trong số các forward NBA mùa này – anh bắt đầu sprint thẳng vào paint. Bam Adebayo đứng chắc ở khu vực restricted area, Butler di chuyển sang hỗ trợ từ cánh phải. Đây là cái bẫy hoàn hảo mà Heat đã lên kế hoạch.</p>
+<p>Nhưng Giannis không đi thẳng. Bước thứ nhất về phía trái – Butler di chuyển theo. Bước thứ hai lập tức về phía phải hoàn toàn, khoảng cách ước tính 2.3m – gần bằng kỷ lục eurostep NBA mọi thời đại. Adebayo và Butler va chạm nhau. Giannis đã bay lên và đặt bóng nhẹ nhàng vào rổ bằng tay trái từ góc reverse.</p>
+<h3>Phân tích kỹ thuật</h3>
+<p>Eurostep của Giannis khác hoàn toàn eurostep thông thường. Hầu hết cầu thủ dùng eurostep để tạo khoảng cách nhỏ. Giannis dùng nó để vượt qua khoảng cách LỚN hơn bình thường, kết hợp với tốc độ di chuyển kinh hoàng làm cho hậu vệ không kịp phản ứng.</p>
+<ul><li><strong>Bước eurostep:</strong> 2.3m – trong top 5 lịch sử NBA</li>
+<li><strong>Tốc độ tại điểm nhảy:</strong> 28km/h</li>
+<li><strong>Góc finisher:</strong> Reverse layup từ 35 độ so với mặt đất</li></ul>
+<blockquote>"Tôi đã chơi 15 năm NBA và tôi chưa bao giờ thấy ai làm điều đó." – Bam Adebayo sau trận</blockquote>`},
+
+{id:6,icon:'🏰',league:'EuroLeague',type:'Dunk',date:'12/01/2025',
+title:'Real Madrid – Alley-Oop Campazzo-Tavares Đẳng Cấp Châu Âu',
+summary:'Đường chuyền lob một tay hoàn hảo của Campazzo cho Walter Tavares dunk trong trận tứ kết EuroLeague.',
+content:`
+<h3>Bối cảnh</h3>
+<p>Real Madrid vs Fenerbahçe Beko Istanbul, trận tứ kết lượt về EuroLeague 2025 tại Palacio de los Deportes trước 18.000 khán giả. Real dẫn 2 điểm ở phút 35 và cần một pha bóng lớn để phá tan sự kháng cự của Fenerbahçe.</p>
+<h3>Pha Bóng</h3>
+<p>Facundo Campazzo – 1m77 nhưng có tầm nhìn của người cao 2m – nhận bóng ở giữa sân sau khi Fenerbahçe miss cú ném 3 điểm. Trong một phần giây, não anh đã tính toán toàn bộ: Walter Tavares đang sprint từ baseline, hai hậu vệ Fenerbahçe đang cố gắng cản đường, góc và timing của cú lob.</p>
+<p>Campazzo tung cú lob một tay – không phải hai tay như thông thường mà một tay, tạo ra tốc độ bóng cao hơn và khó đọc hơn. Bóng bay theo đường cầu vồng vừa đủ cao để qua tay 3 hậu vệ. Tavares – cao 2m20 với sải tay 2.45m – bật cao tại điểm lý tưởng, bắt bóng trên không và đập xuống với lực cực mạnh.</p>
+<h3>Ý nghĩa</h3>
+<p>Đây là lần thứ 11 Campazzo-Tavares thực hiện alley-oop thành công mùa này – kỷ lục EuroLeague. Pha bóng được EuroLeague.com bầu chọn là Play of the Year 2025.</p>
+<table><tr><th>Combo Campazzo-Tavares</th><th>Mùa 2025</th></tr>
+<tr><td>Alley-oop attempts</td><td>15</td></tr>
+<tr><td>Thành công</td><td>11 (73%)</td></tr>
+<tr><td>Điểm tạo ra</td><td>22 điểm</td></tr></table>`},
+
+{id:7,icon:'🎯',league:'NBA',type:'3-Point',date:'05/02/2025',
+title:'Stephen Curry – Buzzer Beater Từ 12m Kết Thúc Hiệp 1',
+summary:'Curry ném rổ từ vạch giữa sân còn 0.3 giây, bóng vào như đang ném free throw – không thể tin được.',
+content:`
+<h3>Bối cảnh</h3>
+<p>Golden State Warriors vs Oklahoma City Thunder tại Chase Center. Đây là trận đấu quan trọng trong cuộc đua top 2 miền Tây. Khi còi hết hiệp 1 vang lên, Warriors đang thua 2 điểm và cần một phép màu.</p>
+<h3>0.3 Giây – Khoảng Thời Gian Không Tưởng</h3>
+<p>Sau timeout, bóng được inbound từ vạch cuối sân. Động thái thông thường sẽ là cố gắng reach half court rồi ném vội. Curry không cần "cố gắng". Anh nhận bóng ở giữa sân trong 0.2 giây, không cần dribble, set feet hoàn hảo – đầu gối hơi khuỵu, tay phải đẩy bóng với follow-through chuẩn như đang ném free throw – rồi thả bóng.</p>
+<p>Khoảng cách: 12.3m. Đây là cú ném xa thứ 7 của Curry trong sự nghiệp NBA, và xa thứ 3 trong career của anh. Bóng bay theo đường cầu vồng dài không tưởng và chui gọn vào rổ ngay khi còi vang.</p>
+<h3>Số liệu thú vị</h3>
+<ul>
+<li><strong>Xác suất vào:</strong> ESPN tính toán 3.8% – nhưng với Curry là 14%</li>
+<li><strong>Thời gian set up:</strong> 0.2 giây – nhanh nhất trong career</li>
+<li><strong>Follow-through:</strong> Tay giữ nguyên 1.2 giây sau khi bóng rời tay</li>
+<li><strong>Phản ứng đối thủ:</strong> 3 cầu thủ Thunder đứng im nhìn trong 5 giây</li>
+</ul>
+<blockquote>"Tôi đã chuẩn bị tinh thần cho tình huống đó từ trước. Khi bóng đến tay, tôi chỉ cần làm những gì đã tập luyện hàng ngàn lần." – Stephen Curry</blockquote>`},
+
+{id:8,icon:'🔥',league:'NBL Vietnam',type:'Comeback',date:'15/02/2025',
+title:'Cantho Catfish – Comeback 22 Điểm Kỳ Diệu Trong 8 Phút',
+summary:'Từ thua 22 điểm đầu hiệp 4, Catfish lật ngược thế cờ với zone press và giành chiến thắng trong OT.',
+content:`
+<h3>Tình Cảnh Tuyệt Vọng</h3>
+<p>Cantho Catfish vs HCM City Wings, vòng 15 NBL Vietnam 2025. Đầu hiệp 4, tỷ số 55-77 – Wings dẫn 22 điểm. Mọi người trong sân đều nghĩ trận đấu đã kết thúc. Một số khán giả bắt đầu ra về.</p>
+<h3>Quyết Định Táo Bạo Của HLV</h3>
+<p>HLV Catfish gọi timeout ngay đầu hiệp 4. Trong 60 giây, ông thực hiện 3 thay đổi: đổi sang zone defense 3-2 thay vì man-to-man, kích hoạt full-court press sau mỗi cú ném thành công, và đưa Nguyễn Văn Hậu – người dự bị cả trận – vào sân để làm "disruption specialist".</p>
+<h3>8 Phút Lịch Sử</h3>
+<p>Wings hoàn toàn bị bất ngờ với zone press lạ. 3 phút đầu hiệp 4: Wings có 4 turnover, Catfish convert thành 9 điểm. Tỷ số: 64-77. Khán giả bắt đầu chú ý. 5 phút tiếp theo: Catfish tiếp tục gây áp lực, Wings mất bình tĩnh. Thêm 17 điểm trong khi chỉ để Wings ghi 6. Tỷ số: 81-83.</p>
+<p>Phút 39+30: Catfish cần 3 điểm. Huỳnh Thanh Tâm nhận bóng ở top-of-the-key, step-back ra ngoài vạch 3 điểm và ném. Bóng vào. 84-83, Catfish dẫn lần đầu tiên trong trận.</p>
+<p>Wings gỡ 2 điểm còn 8 giây. Catfish không còn timeout. Cuối trận kết thúc 85-85, trận đấu sang overtime. Catfish thắng 92-88 trong extra time.</p>
+<table><tr><th>Giai đoạn</th><th>Catfish</th><th>Wings</th></tr>
+<tr><td>3 hiệp đầu</td><td>55</td><td>77</td></tr>
+<tr><td>Hiệp 4</td><td>30</td><td>8</td></tr>
+<tr><td>Overtime</td><td>7</td><td>3</td></tr>
+<tr><td>Tổng</td><td>92</td><td>88</td></tr></table>`},
+
+{id:9,icon:'👑',league:'NBA',type:'Triple-Double',date:'01/03/2025',
+title:'Luka Dončić – 50 Điểm Triple-Double Trước Los Angeles Lakers',
+summary:'50-11-10 ở tuổi 25: Luka gia nhập câu lạc bộ huyền thoại cùng với Wilt Chamberlain và Oscar Robertson.',
+content:`
+<h3>Bối cảnh</h3>
+<p>Dallas Mavericks vs Los Angeles Lakers tại Crypto.com Arena. Dù thi đấu trên sân khách, Luka Dončić đã tạo nên màn trình diễn mà khán giả Lakers sẽ không bao giờ quên – dù muốn.</p>
+<h3>Màn Trình Diễn Của Thế Kỷ</h3>
+<p>50-11-10 trong lịch sử NBA hiện đại được coi là gần như không thể. Luka thực hiện điều đó với 0 turnover – điều chưa từng xảy ra trong lịch sử NBA với một triple-double 40+ điểm.</p>
+<p>Hiệp 1 bình thường: 12 điểm, 3 rebounds, 4 assists. Hiệp 2 bắt đầu nóng: thêm 15 điểm. LeBron và AD không thể cản được Luka – không phải vì họ không cố, mà vì Luka luôn đi trước một bước trong suy nghĩ.</p>
+<p>Hiệp 3 là lúc Luka "bước vào zone": 17 điểm chỉ trong 12 phút, mỗi quyết định đều đúng. Hiệp 4: thêm 6 điểm để hoàn thành 50, thêm 4 rebounds và 3 assists để hoàn thành triple-double.</p>
+<h3>Phân tích chi tiết</h3>
+<table><tr><th>Thống kê</th><th>Luka</th></tr>
+<tr><td>Điểm</td><td>50 (22/38 FG)</td></tr>
+<tr><td>3-Point</td><td>5/11 (45%)</td></tr>
+<tr><td>Free Throw</td><td>13/15 (87%)</td></tr>
+<tr><td>Rebounds</td><td>11</td></tr>
+<tr><td>Assists</td><td>10</td></tr>
+<tr><td>Turnovers</td><td>0</td></tr>
+<tr><td>+/-</td><td>+22</td></tr></table>
+<blockquote>"50 điểm, 11 rebounds, 10 assists, 0 turnovers. Đây là màn trình diễn hoàn hảo nhất tôi từng chứng kiến trong 40 năm theo dõi bóng rổ." – HLV Jason Kidd</blockquote>`},
+
+{id:10,icon:'🇪🇸',league:'EuroLeague',type:'Phòng thủ',date:'18/02/2025',
+title:'FC Barcelona – 5 Phút Phòng Thủ Hoàn Hảo Không Cho Đối Thủ Ghi Điểm',
+summary:'5 phút cuối trận, Barça không để Panathinaikos ghi điểm nào – hệ thống phòng thủ tập thể đỉnh cao.',
+content:`
+<h3>Bối cảnh</h3>
+<p>FC Barcelona Bàsquet vs Panathinaikos AKTOR Athens, trận playoff EuroLeague 2025. Barça dẫn 71-68 với 5 phút còn lại. Đây là thời điểm nguy hiểm nhất – chỉ cần một sai lầm nhỏ, Panathinaikos có thể lật ngược.</p>
+<h3>Hệ Thống Phòng Thủ Của Barça</h3>
+<p>HLV Sarunas Jasikevicius đã dành cả tuần trước trận đấu để chuẩn bị "defensive package" đặc biệt cho 5 phút cuối. Nguyên tắc cơ bản: <strong>không ai được mở tay ném</strong> – mỗi cầu thủ Panathinaikos luôn có ít nhất một tay cản trước mặt.</p>
+<ul>
+<li><strong>Hậu vệ:</strong> Deny toàn bộ đường chuyền vào paint – Panathinaikos phải reset liên tục</li>
+<li><strong>Forward:</strong> Help defense ngay khi hậu vệ bị beat, tạo 2-for-1 trap ở góc</li>
+<li><strong>Center:</strong> Anchor zone, không được chase shooter ra ngoài</li>
+</ul>
+<h3>5 Phút Lịch Sử</h3>
+<p>Panathinaikos có 12 lần possessions trong 5 phút. Kết quả: 0 điểm, 8 turnovers, 4 shots với shot quality cực thấp. Barça convert 5 trong số 8 turnovers thành điểm, kết thúc trận 84-68.</p>
+<table><tr><th>Thống kê 5 phút cuối</th><th>Barça</th><th>Pana</th></tr>
+<tr><td>Điểm</td><td>13</td><td>0</td></tr>
+<tr><td>Turnovers gây ra</td><td>8</td><td>0</td></tr>
+<tr><td>Blocks</td><td>3</td><td>0</td></tr></table>`},
+
+{id:11,icon:'🌟',league:'NBL Vietnam',type:'Assist',date:'10/02/2025',
+title:'Hanoi Buffaloes – Pha Fast Break 3v0 Hoàn Hảo Chỉ Trong 3.8 Giây',
+summary:'3 đường chuyền, 28m sân, 3.8 giây – pha phản công 3 chọi không đẹp nhất NBL Vietnam 2025.',
+content:`
+<h3>Bối cảnh</h3>
+<p>Hanoi Buffaloes vs Danang Dragons, vòng 14 NBL Vietnam. Phút 28, tỷ số hòa 64-64. Sau cú block của Đinh Thanh Liêm ở khu vực restricted area, cơ hội phản công hoàn hảo xuất hiện với 3 cầu thủ Buffaloes không có đối thủ nào chặn đường.</p>
+<h3>3.8 Giây Tuyệt Đẹp</h3>
+<p><strong>Giây 0.0:</strong> Liêm bắt bóng sau block, ngay lập tức nhìn thấy Nguyễn Hoàng Việt đang sprint ở trung lộ và Trần Phú Vinh cánh phải. Không dự do, Liêm đẩy bóng ngay về phía trước.</p>
+<p><strong>Giây 1.2:</strong> Việt bắt bóng ở giữa sân, tiếp tục dribble hai bước. Nhìn thấy hậu vệ Dragons đang cố gắng quay lại phòng thủ. Quyết định: pass cho Vinh ở cánh phải vì anh ta sẽ đến vùng rổ trước.</p>
+<p><strong>Giây 2.5:</strong> Vinh bắt bóng ở vị trí wing phải, không dừng lại. Nhìn thấy Liêm đang curl từ wing trái vào baseline – đây là timing hoàn hảo. No-look pass sang trái.</p>
+<p><strong>Giây 3.8:</strong> Liêm bắt bóng và dunk hai tay mạnh mẽ – cú dunk đầu tiên của anh mùa giải. Cả sân vỡ òa.</p>
+<blockquote>"Chúng tôi tập luyện fast break scenario này mỗi buổi sáng trong 3 tuần. Khi nó xảy ra trong trận đấu thật, cảm giác như đang xem phim slow motion." – HLV Buffaloes</blockquote>`},
+
+{id:12,icon:'💥',league:'NBA',type:'Dunk',date:'12/03/2025',
+title:'Zion Williamson – Poster Dunk Kinh Hoàng Trước Rudy Gobert',
+summary:'Zion bật nhảy qua Gobert cao 2m16 và dunk bóng trong khi bị foul – and-1 play của mùa giải.',
+content:`
+<h3>Bối cảnh</h3>
+<p>New Orleans Pelicans vs Minnesota Timberwolves. Phút 33, Pelicans cần điểm để bám đuổi. Zion Williamson nhận bóng ở elbow, nhìn thấy đường vào paint thoáng và bắt đầu sprint.</p>
+<h3>Poster Dunk Không Thể Tin</h3>
+<p>Rudy Gobert – một trong những trung phong phòng thủ tốt nhất NBA, 3 lần All-NBA Defensive Team – đứng chắc ở restricted area, sẵn sàng take the charge hoặc dùng 2m16 để block. Đây là tình huống mà 99% cầu thủ sẽ chọn euro-step hoặc pullup jumper.</p>
+<p>Zion không phải 99% đó. Anh bật nhảy thẳng về phía Gobert, left foot plant cách Gobert 70cm, tay trái đẩy bóng đi rồi dùng tay phải dunk mạnh. Cùng lúc đó, Gobert đụng chạm vào tay phải của Zion – foul offensive bị từ chối, trọng tài gọi blocking foul.</p>
+<p>And-1. Zion ghi 3 điểm trong cùng một pha bóng, làm Gobert ngã khỏi restricted area. Cả sân Smoothie King Center phát điên.</p>
+<table><tr><th>Thống kê Zion trận này</th><th>Số liệu</th></tr>
+<tr><td>Điểm</td><td>34</td></tr><tr><td>Rebounds</td><td>9</td></tr>
+<tr><td>Dunks</td><td>6</td></tr><tr><td>Kết quả</td><td>Pelicans thắng 121-115</td></tr></table>`},
+
+{id:13,icon:'🎪',league:'EuroLeague',type:'Chiến thuật',date:'25/02/2025',
+title:'Anadolu Efes – Chiến Thuật Transition Offense Phá Kỷ Lục 124 Điểm',
+summary:'Efes ghi 124 điểm – kỷ lục EuroLeague – bằng chiến thuật push tempo không ngừng nghỉ.',
+content:`
+<h3>Bối cảnh</h3>
+<p>Anadolu Efes Istanbul vs Baskonia Vitoria, vòng 22 EuroLeague. Đây không phải trận đấu hay nhất về mặt phòng thủ nhưng về mặt tấn công, Efes tạo ra màn trình diễn mà cả châu Âu phải nghiêng đầu kính nể.</p>
+<h3>Triết Lý "7-Second Offense"</h3>
+<p>HLV Ergin Ataman của Efes áp dụng triết lý "7-second offense" – nếu có cơ hội tấn công nhanh trong 7 giây đầu tiên sau khi lấy bóng, LUÔN LUÔN làm. Không cần set up play, không cần chờ đợi.</p>
+<p>Kết quả trong trận này: Efes thực hiện 47 possessions với transition attempt, thành công 31 lần (66%). Tổng cộng 62 điểm từ transition – chiếm 50% tổng điểm cả trận.</p>
+<h3>Số Liệu Kỷ Lục</h3>
+<table><tr><th>Thống kê</th><th>Efes</th><th>Record trước đó</th></tr>
+<tr><td>Điểm</td><td>124</td><td>121 (Real Madrid)</td></tr>
+<tr><td>Transition points</td><td>62</td><td>N/A</td></tr>
+<tr><td>Points in paint</td><td>58</td><td>N/A</td></tr>
+<tr><td>FG%</td><td>61.2%</td><td>N/A</td></tr></table>
+<p>Baskonia không phải đội yếu – họ có 89 điểm, mức khá tốt cho EuroLeague. Vấn đề là họ không thể theo kịp Efes về tốc độ tấn công.</p>`},
+
+{id:14,icon:'🌊',league:'NBL Vietnam',type:'Mid-Range',date:'18/03/2025',
+title:'Phạm Phi Hùng – Isolation Mid-Range Game Đẳng Cấp',
+summary:'Hùng ghi 22 điểm chỉ từ khu vực mid-range trong 20 phút cuối – cú phản công chiến thuật thiên tài.',
+content:`
+<h3>Bối cảnh Chiến Thuật</h3>
+<p>Saigon Heat vs Hochiminh City Wings, trận đấu có tính quyết định cho vị trí số 1 bảng xếp hạng NBL Vietnam. Wings chuẩn bị kỹ lưỡng để phòng thủ lối chơi 3 điểm của Heat.</p>
+<p>HLV Heat nhận thấy điều này và quyết định "đi ngược": thay vì ném 3 điểm theo sở trường, yêu cầu Hùng chơi iso mid-range – khu vực Wings không chuẩn bị phòng thủ kỹ.</p>
+<h3>22 Điểm Mid-Range Trong 20 Phút</h3>
+<p>Hùng nhận bóng tại high post, đọc được hậu vệ đang bước vào trap. Fadeaway jumper từ 4.5m – không chạm vành. Lần thứ 2: elbow jumper sau khi dribble penetrate rồi step-back. Lần thứ 3: catch-and-shoot từ wing sau pick-and-pop...</p>
+<p>22 điểm, 11/14 từ mid-range trong 20 phút cuối. Wings không tìm được cách ngăn cản vì đây là lối chơi mà mọi HLV được dạy là "inefficient" – không ai chuẩn bị phòng thủ tốt cho nó.</p>
+<blockquote>"Mid-range không bao giờ chết. Nó chỉ cần người có đủ bản lĩnh và kỹ thuật để sử dụng." – Phạm Phi Hùng</blockquote>`},
+
+{id:15,icon:'🌐',league:'NBA',type:'Assist',date:'20/02/2025',
+title:'Chris Paul – Nghệ Thuật Point Guard Ở Tuổi 40: 17 Assists, 0 Turnovers',
+summary:'The Point God biểu diễn bài học lãnh đạo tuyệt vời với 17 assists không có turnovers trước Chicago.',
+content:`
+<h3>Bối cảnh</h3>
+<p>Golden State Warriors vs Chicago Bulls, một trận đấu bình thường nếu không có màn trình diễn của Chris Paul – 40 tuổi, đang trong năm cuối hợp đồng, nhưng chơi như đang ở đỉnh cao sự nghiệp.</p>
+<h3>Nghệ Thuật Điều Phối</h3>
+<p>17 assists, 0 turnovers trong 38 phút. Không phải số liệu quan trọng nhất – điều quan trọng hơn là <strong>quality</strong> của từng assist đó. Không có cú nào là luck, không có cú nào là người nhận tự tìm ra. Mỗi assist đều là một tác phẩm được tính toán trước 2-3 steps.</p>
+<ul>
+<li><strong>4 assists:</strong> Từ pick-and-roll reads – đọc được switch và roll man thành công</li>
+<li><strong>5 assists:</strong> Từ drive-and-kick – penetrate tạo closeout rồi kick out</li>
+<li><strong>3 assists:</strong> Post-ups – lob vào cho center một cách chính xác</li>
+<li><strong>5 assists:</strong> Half-court offense – motion passes cuối đường bóng</li>
+</ul>
+<table><tr><th>Chris Paul Stats</th><th>Vs TB NBA Guards</th></tr>
+<tr><td>17 Assists</td><td>vs 5.8</td></tr>
+<tr><td>0 Turnovers</td><td>vs 2.1</td></tr>
+<tr><td>Assist/TO Ratio</td><td>∞ vs 2.8</td></tr></table>`},
+];
+
+// ===================== NEWS DATA =====================
+const NEWS = [
+{id:1,icon:'🏆',cat:'NBL Vietnam',badge:'bn',date:'28/03/2025',read:'4 phút',
+title:'Saigon Heat Giành Vé Sớm Vào Playoffs NBL Vietnam 2025',
+summary:'Với chuỗi 6 trận thắng liên tiếp, Saigon Heat trở thành đội đầu tiên chắc chắn có mặt ở vòng playoffs.',
+content:`<h3>Chuỗi trận ấn tượng</h3><p>Saigon Heat khép lại tháng 3 với 6 chiến thắng liên tiếp, trong đó có hai trận thắng trước các đối thủ trực tiếp là Hanoi Buffaloes và Danang Dragons. Thành tích này giúp đội bóng TP.HCM chắc chắn có mặt ở vòng playoffs khi mùa giải còn 5 vòng đấu.</p><h3>Chìa khóa thành công</h3><ul><li><strong>Phòng thủ:</strong> Chỉ để đối thủ ghi trung bình 78 điểm/trận trong chuỗi thắng</li><li><strong>Chiều sâu đội hình:</strong> 4 cầu thủ ghi trên 10 điểm/trận</li><li><strong>Ném 3 điểm:</strong> Tỷ lệ 38% – cao nhất giải</li></ul><table><tr><th>Chỉ số</th><th>Saigon Heat</th></tr><tr><td>Thắng – Thua</td><td>14 – 3</td></tr><tr><td>Điểm TB</td><td>88.4</td></tr><tr><td>Điểm bị ghi TB</td><td>79.1</td></tr></table>`},
+{id:2,icon:'📈',cat:'NBA',badge:'bb',date:'25/03/2025',read:'5 phút',
+title:'Cuộc Đua Playoffs Miền Tây NBA Nóng Hơn Bao Giờ Hết',
+summary:'Chỉ 3 trận thắng ngăn cách đội hạng 4 và hạng 10 – mỗi trận đấu cuối mùa đều mang tính quyết định.',
+content:`<h3>Bức tranh tổng thể</h3><p>Với chưa đầy 15 trận còn lại, miền Tây NBA chứng kiến cuộc đua chặt chẽ nhất trong nhiều năm. Từ vị trí thứ 4 đến thứ 10 chỉ cách nhau vài trận thắng, khiến mỗi trận đấu đều có thể thay đổi cục diện.</p><h3>Play-In Tournament</h3><p>Các đội xếp hạng 7–10 sẽ phải đá Play-In để giành 2 suất cuối cùng vào playoffs. Không đội nào muốn rơi vào vòng đấu khắc nghiệt này.</p><ul><li><strong>Hạng 1–6:</strong> Vào thẳng playoffs</li><li><strong>Hạng 7–10:</strong> Đá Play-In Tournament</li><li><strong>Hạng 11–15:</strong> Kết thúc mùa giải</li></ul>`},
+{id:3,icon:'🇪🇺',cat:'EuroLeague',badge:'be',date:'22/03/2025',read:'4 phút',
+title:'Real Madrid Và Barcelona Tranh Ngôi Đầu EuroLeague',
+summary:'Hai gã khổng lồ Tây Ban Nha đang bám đuổi nhau sát nút trên bảng xếp hạng mùa giải chính.',
+content:`<h3>El Clásico trên sân bóng rổ</h3><p>Không chỉ ở bóng đá, Real Madrid và Barcelona còn là đối thủ truyền kiếp trên sân bóng rổ. Mùa này, hai đội liên tục thay nhau dẫn đầu EuroLeague.</p><h3>Điểm mạnh từng đội</h3><ul><li><strong>Real Madrid:</strong> Phòng thủ chặt chẽ, kinh nghiệm thi đấu châu Âu dày dặn</li><li><strong>Barcelona:</strong> Tấn công tốc độ, tỷ lệ kiến tạo cao nhất giải</li></ul><blockquote>Final Four năm nay hứa hẹn sẽ có màn so tài El Clásico trong mơ.</blockquote>`},
+{id:4,icon:'🎓',cat:'Học sinh',badge:'bs',date:'20/03/2025',read:'3 phút',
+title:'Giải Bóng Rổ Học Sinh THPT Toàn Thành Phố Khởi Tranh',
+summary:'32 đội nam và 24 đội nữ tham dự giải năm nay – con số kỷ lục trong lịch sử giải đấu.',
+content:`<h3>Quy mô kỷ lục</h3><p>Giải bóng rổ học sinh THPT năm nay thu hút 32 đội nam và 24 đội nữ, tăng gần 30% so với năm trước. Đây là tín hiệu tích cực cho thấy bóng rổ ngày càng phổ biến trong trường học.</p><h3>Thể thức thi đấu</h3><ol><li>Vòng bảng: chia 8 bảng, đá vòng tròn một lượt</li><li>Vòng loại trực tiếp: 16 đội mạnh nhất</li><li>Chung kết: tổ chức tại Nhà thi đấu Phú Thọ</li></ol><p>Mỗi trận gồm 4 hiệp, mỗi hiệp 8 phút.</p>`},
+{id:5,icon:'📊',cat:'Phân tích',badge:'ba',date:'18/03/2025',read:'6 phút',
+title:'Vì Sao Cú Ném 3 Điểm Thay Đổi Bóng Rổ Hiện Đại?',
+summary:'Phân tích số liệu cho thấy lý do các đội bóng ngày nay ném 3 điểm nhiều gấp đôi so với 15 năm trước.',
+content:`<h3>Toán học đơn giản</h3><p>Một cú ném 3 điểm với tỷ lệ 36% mang lại trung bình <strong>1.08 điểm/lần ném</strong>, trong khi cú ném 2 điểm tầm trung với tỷ lệ 42% chỉ mang lại <strong>0.84 điểm</strong>. Sự chênh lệch này đã thay đổi hoàn toàn cách các HLV xây dựng lối chơi.</p><table><tr><th>Loại cú ném</th><th>Tỷ lệ TB</th><th>Điểm/lần ném</th></tr><tr><td>Layup/Dunk</td><td>65%</td><td>1.30</td></tr><tr><td>Tầm trung</td><td>42%</td><td>0.84</td></tr><tr><td>3 điểm</td><td>36%</td><td>1.08</td></tr></table><h3>Hệ quả</h3><p>Lối chơi "pace and space" ra đời: các đội ưu tiên ném gần rổ hoặc ném 3 điểm, hạn chế tối đa cú ném tầm trung.</p>`},
+{id:6,icon:'🤝',cat:'NBL Vietnam',badge:'bn',date:'15/03/2025',read:'3 phút',
+title:'Hanoi Buffaloes Bổ Sung Ngoại Binh Trước Giai Đoạn Nước Rút',
+summary:'Đội bóng thủ đô chiêu mộ thêm một trung phong cao 2m08 để tăng sức mạnh khu vực dưới rổ.',
+content:`<h3>Tăng cường chiều cao</h3><p>Sau nhiều trận thua thiệt ở tranh chấp bóng bật bảng, Hanoi Buffaloes quyết định bổ sung một trung phong ngoại binh cao 2m08. Ban huấn luyện kỳ vọng tân binh sẽ giúp đội cải thiện khả năng phòng thủ dưới rổ.</p><ul><li><strong>Vị trí:</strong> Center (C)</li><li><strong>Chiều cao:</strong> 2m08</li><li><strong>Điểm mạnh:</strong> Rebound, block, chắn bóng (screen)</li></ul>`},
+{id:7,icon:'🌟',cat:'NBA',badge:'bb',date:'12/03/2025',read:'4 phút',
+title:'Những Tân Binh Đáng Chú Ý Nhất Mùa Giải NBA',
+summary:'Lứa tân binh năm nay có nhiều gương mặt ra sân ngay từ đầu và đóng góp quan trọng cho đội.',
+content:`<h3>Cuộc đua Rookie of the Year</h3><p>Mùa này có nhiều tân binh được trao cơ hội đá chính ngay từ đầu mùa. Danh hiệu Tân binh xuất sắc nhất (Rookie of the Year) đang có cuộc cạnh tranh gay gắt.</p><h3>Tiêu chí đánh giá</h3><ul><li>Số điểm, rebound, assist trung bình</li><li>Số phút thi đấu và vai trò trong đội</li><li>Tác động tới thành tích chung của đội</li></ul>`},
+{id:8,icon:'🏟️',cat:'EuroLeague',badge:'be',date:'10/03/2025',read:'3 phút',
+title:'Final Four EuroLeague 2025 Sẽ Diễn Ra Tại Abu Dhabi',
+summary:'Lần đầu tiên vòng Final Four được tổ chức bên ngoài châu Âu, đánh dấu bước mở rộng của giải đấu.',
+content:`<h3>Bước ngoặt lịch sử</h3><p>EuroLeague quyết định đưa Final Four 2025 tới Abu Dhabi – lần đầu tiên sự kiện này diễn ra ngoài châu Âu. Đây là một phần trong chiến lược mở rộng thương hiệu giải đấu ra toàn cầu.</p><blockquote>Bốn đội mạnh nhất sẽ tranh tài trong hai ngày để xác định nhà vô địch châu Âu.</blockquote>`},
+{id:9,icon:'💪',cat:'Học sinh',badge:'bs',date:'08/03/2025',read:'4 phút',
+title:'Bóng Rổ Giúp Học Sinh Phát Triển Chiều Cao Và Kỹ Năng Mềm',
+summary:'Ngoài lợi ích thể chất, bóng rổ còn rèn luyện tinh thần đồng đội, khả năng giao tiếp và ra quyết định.',
+content:`<h3>Lợi ích thể chất</h3><ul><li>Kích thích phát triển xương nhờ các động tác bật nhảy</li><li>Tăng sức bền tim mạch</li><li>Cải thiện sự phối hợp tay – mắt</li></ul><h3>Kỹ năng mềm</h3><ul><li><strong>Làm việc nhóm:</strong> Không ai thắng một mình trên sân bóng rổ</li><li><strong>Ra quyết định nhanh:</strong> Mỗi pha bóng chỉ có 24 giây</li><li><strong>Kiên trì:</strong> Học cách vượt qua thất bại sau mỗi trận thua</li></ul>`},
+{id:10,icon:'🧠',cat:'Phân tích',badge:'ba',date:'05/03/2025',read:'5 phút',
+title:'Pick-and-Roll: Vũ Khí Tấn Công Phổ Biến Nhất Thế Giới',
+summary:'Giải thích vì sao một pha phối hợp đơn giản giữa hai người lại khó phòng thủ đến vậy.',
+content:`<h3>Pick-and-Roll là gì?</h3><p>Một cầu thủ (thường là center) đứng chắn (screen) cho người cầm bóng, sau đó lao vào rổ (roll). Người cầm bóng có thể tự ném, chuyền cho người lao vào, hoặc chuyền ra ngoài cho đồng đội đang trống.</p><h3>Các cách phòng thủ</h3><table><tr><th>Cách phòng thủ</th><th>Ưu điểm</th><th>Nhược điểm</th></tr><tr><td>Switch</td><td>Không để ai trống</td><td>Tạo mismatch</td></tr><tr><td>Drop</td><td>Bảo vệ rổ</td><td>Để trống cú ném tầm trung</td></tr><tr><td>Hedge</td><td>Gây áp lực bóng</td><td>Dễ bị chuyền vượt</td></tr></table>`}
+];
+
+// ===================== GUIDE DATA =====================
+const GUIDE = [
+{id:1,icon:'🤲',lvl:'Cơ bản',topic:'Dribble',
+title:'Dẫn Bóng Cơ Bản: Tư Thế Và Cách Đặt Tay',
+summary:'Nền tảng của mọi kỹ năng dẫn bóng – học cách kiểm soát bóng bằng đầu ngón tay, không nhìn bóng.',
+content:`<h3>Tư thế chuẩn</h3><ul><li>Hai chân rộng bằng vai, đầu gối hơi khuỵu</li><li>Lưng thẳng, mắt nhìn về phía trước</li><li>Tay không dẫn bóng giơ lên để bảo vệ bóng</li></ul><h3>Cách đặt tay</h3><p>Dùng <strong>đầu ngón tay</strong> và phần đệm tay để đẩy bóng, không dùng lòng bàn tay. Bóng nảy không cao quá thắt lưng.</p><h3>Bài tập</h3><ol><li>Dẫn bóng tại chỗ tay phải 30 giây</li><li>Dẫn bóng tại chỗ tay trái 30 giây</li><li>Dẫn bóng thấp (dưới đầu gối) 30 giây mỗi tay</li><li>Lặp lại 3 hiệp, mắt luôn nhìn thẳng</li></ol>`},
+{id:2,icon:'🔀',lvl:'Trung cấp',topic:'Dribble',
+title:'Crossover: Đổi Hướng Vượt Người Phòng Thủ',
+summary:'Kỹ thuật chuyển bóng từ tay này sang tay kia thật nhanh để đánh lừa đối thủ.',
+content:`<h3>Các bước thực hiện</h3><ol><li>Dẫn bóng tay phải, giả vờ đi sang phải</li><li>Đẩy bóng chéo trước người, nảy thấp sang tay trái</li><li>Bước chân phải chéo qua để bảo vệ bóng</li><li>Bứt tốc về hướng mới</li></ol><h3>Lỗi thường gặp</h3><ul><li>Bóng nảy quá cao – dễ bị cướp</li><li>Đổi tay quá rộng – mất thời gian</li><li>Không bán động tác giả trước khi đổi hướng</li></ul>`},
+{id:3,icon:'🎯',lvl:'Cơ bản',topic:'Ném rổ',
+title:'Công Thức BEEF – Ném Rổ Chuẩn Kỹ Thuật',
+summary:'Balance, Eyes, Elbow, Follow-through: bốn yếu tố giúp cú ném chính xác hơn.',
+content:`<h3>BEEF là gì?</h3><table><tr><th>Chữ</th><th>Ý nghĩa</th></tr><tr><td><strong>B</strong>alance</td><td>Thăng bằng – chân rộng bằng vai</td></tr><tr><td><strong>E</strong>yes</td><td>Mắt nhìn vào vành rổ</td></tr><tr><td><strong>E</strong>lbow</td><td>Khuỷu tay thẳng hàng với rổ, góc 90°</td></tr><tr><td><strong>F</strong>ollow-through</td><td>Gập cổ tay sau khi ném, giữ tư thế</td></tr></table><h3>Bài tập</h3><p>Đứng cách rổ 1m, ném 10 quả chỉ dùng một tay. Khi vào 8/10, lùi ra thêm 1m.</p>`},
+{id:4,icon:'🏃',lvl:'Cơ bản',topic:'Ném rổ',
+title:'Layup Hai Bước: Ghi Điểm Dễ Nhất Gần Rổ',
+summary:'Kỹ thuật lên rổ cơ bản nhất mà mọi cầu thủ đều phải thành thạo.',
+content:`<h3>Layup tay phải</h3><ol><li>Bước chân <strong>phải</strong> khi bắt bóng</li><li>Bước chân <strong>trái</strong> và bật nhảy</li><li>Nâng gối phải lên cao</li><li>Đặt bóng nhẹ vào ô vuông trên bảng rổ</li></ol><blockquote>Mẹo nhớ: "Phải – Trái – Lên" cho layup tay phải, ngược lại cho tay trái.</blockquote>`},
+{id:5,icon:'🛡️',lvl:'Cơ bản',topic:'Phòng thủ',
+title:'Tư Thế Phòng Thủ Và Bước Trượt Ngang',
+summary:'Học cách giữ vị trí giữa đối thủ và rổ bằng bước trượt chân đúng kỹ thuật.',
+content:`<h3>Tư thế phòng thủ</h3><ul><li>Chân rộng hơn vai, trọng tâm thấp</li><li>Hai tay mở rộng, một tay chặn đường chuyền</li><li>Lưng thẳng, không cúi người</li></ul><h3>Bước trượt (slide)</h3><p>Bước chân dẫn hướng trước, chân sau theo sau. <strong>Không bao giờ bắt chéo hai chân</strong>.</p><h3>Bài tập</h3><p>Trượt ngang từ biên này sang biên kia sân 10 lần, nghỉ 30 giây, làm 3 hiệp.</p>`},
+{id:6,icon:'✋',lvl:'Trung cấp',topic:'Phòng thủ',
+title:'Box Out: Chiếm Vị Trí Tranh Bóng Bật Bảng',
+summary:'Kỹ thuật dùng cơ thể chắn đối thủ để giành rebound – thắng rebound là thắng trận.',
+content:`<h3>Các bước</h3><ol><li>Khi bóng được ném, tìm ngay người mình kèm</li><li>Xoay người, áp lưng vào đối thủ</li><li>Hạ trọng tâm, mở rộng khuỷu tay</li><li>Đẩy đối thủ ra xa rổ, bật lên bắt bóng</li></ol>`},
+{id:7,icon:'🎳',lvl:'Cơ bản',topic:'Chuyền bóng',
+title:'Ba Kiểu Chuyền Bóng Cơ Bản',
+summary:'Chest pass, bounce pass và overhead pass – sử dụng đúng lúc, đúng chỗ.',
+content:`<h3>So sánh</h3><table><tr><th>Kiểu chuyền</th><th>Khi nào dùng</th></tr><tr><td>Chest pass</td><td>Khoảng cách ngắn, không có người cản</td></tr><tr><td>Bounce pass</td><td>Chuyền qua người phòng thủ cao</td></tr><tr><td>Overhead pass</td><td>Chuyền xa, vượt qua đầu đối thủ</td></tr></table><p>Luôn bước chân về phía người nhận để tăng lực chuyền.</p>`},
+{id:8,icon:'📋',lvl:'Nâng cao',topic:'Chiến thuật',
+title:'Phòng Thủ Khu Vực 2-3 Zone',
+summary:'Hệ thống phòng thủ khu vực phổ biến nhất – hiệu quả trước các đội ném xa kém.',
+content:`<h3>Sơ đồ</h3><p>2 cầu thủ đứng phía trên (gần vạch ném phạt), 3 cầu thủ đứng phía dưới gần rổ. Mỗi người chịu trách nhiệm một khu vực thay vì kèm người.</p><h3>Ưu và nhược điểm</h3><ul><li><strong>Ưu:</strong> Bảo vệ rổ tốt, tiết kiệm thể lực</li><li><strong>Nhược:</strong> Dễ bị khai thác ở góc và vạch 3 điểm</li></ul>`},
+{id:9,icon:'🔄',lvl:'Nâng cao',topic:'Chiến thuật',
+title:'Tấn Công Motion Offense',
+summary:'Lối tấn công dựa trên di chuyển liên tục, chắn bóng và chuyền bóng – không cần ngôi sao.',
+content:`<h3>Nguyên tắc</h3><ol><li>Chuyền bóng xong phải di chuyển (cut hoặc screen)</li><li>Giữ khoảng cách 4–5m giữa các cầu thủ</li><li>Thấy khoảng trống thì lao vào rổ</li><li>Không giữ bóng quá 2 giây</li></ol><blockquote>Bóng di chuyển nhanh hơn bất kỳ cầu thủ nào.</blockquote>`},
+{id:10,icon:'🏋️',lvl:'Trung cấp',topic:'Thể lực',
+title:'Bài Tập Tăng Sức Bật Cho Cầu Thủ Bóng Rổ',
+summary:'Chương trình 4 tuần với squat, box jump và lunge để cải thiện độ cao bật nhảy.',
+content:`<h3>Giáo án mỗi buổi</h3><table><tr><th>Bài tập</th><th>Số hiệp × lần</th></tr><tr><td>Squat</td><td>3 × 12</td></tr><tr><td>Box jump</td><td>3 × 8</td></tr><tr><td>Lunge</td><td>3 × 10 mỗi chân</td></tr><tr><td>Nhón gót (calf raise)</td><td>3 × 20</td></tr></table><p>Tập 3 buổi/tuần, nghỉ ít nhất 1 ngày giữa các buổi. Luôn khởi động kỹ trước khi tập.</p>`}
+];
+
+// ===================== SCHEDULE DATA =====================
+const SCH = [
+{id:1,league:'NBL Vietnam',status:'live',home:'Saigon Heat',hi:'🔥',away:'Hanoi Buffaloes',ai:'🐃',hs:64,as:61,time:'Hiệp 3 – 04:12',venue:'NTĐ Phú Thọ',q:[[22,20],[19,21],[23,20],[0,0]]},
+{id:2,league:'NBA',status:'live',home:'LA Lakers',hi:'💜',away:'Boston Celtics',ai:'☘️',hs:88,as:90,time:'Hiệp 4 – 07:45',venue:'Crypto.com Arena',q:[[28,25],[24,30],[26,24],[10,11]]},
+{id:3,league:'NBL Vietnam',status:'done',home:'Danang Dragons',hi:'🐉',away:'Cantho Catfish',ai:'🐟',hs:82,as:75,time:'29/03/2025',venue:'NTĐ Tiên Sơn',q:[[20,18],[22,19],[18,20],[22,18]]},
+{id:4,league:'NBA',status:'done',home:'Golden State Warriors',hi:'🌉',away:'Denver Nuggets',ai:'⛰️',hs:112,as:118,time:'28/03/2025',venue:'Chase Center',q:[[30,28],[25,31],[29,30],[28,29]]},
+{id:5,league:'EuroLeague',status:'done',home:'Real Madrid',hi:'👑',away:'FC Barcelona',ai:'🔵',hs:85,as:83,time:'27/03/2025',venue:'WiZink Center',q:[[21,19],[20,24],[22,20],[22,20]]},
+{id:6,league:'NBL Vietnam',status:'done',home:'Thang Long Warriors',hi:'⚔️',away:'Nha Trang Dolphins',ai:'🐬',hs:79,as:81,time:'26/03/2025',venue:'NTĐ Cầu Giấy',q:[[18,22],[21,19],[20,20],[20,20]]},
+{id:7,league:'NBA',status:'done',home:'Boston Celtics',hi:'☘️',away:'Golden State Warriors',ai:'🌉',hs:121,as:109,time:'25/03/2025',venue:'TD Garden',q:[[31,25],[30,28],[32,27],[28,29]]},
+{id:8,league:'EuroLeague',status:'done',home:'FC Barcelona',hi:'🔵',away:'Real Madrid',ai:'👑',hs:91,as:87,time:'20/03/2025',venue:'Palau Blaugrana',q:[[24,20],[22,23],[23,22],[22,22]]},
+{id:9,league:'NBL Vietnam',status:'up',home:'Hanoi Buffaloes',hi:'🐃',away:'Danang Dragons',ai:'🐉',time:'05/04/2025 – 19:00',venue:'NTĐ Cầu Giấy'},
+{id:10,league:'NBL Vietnam',status:'up',home:'Cantho Catfish',hi:'🐟',away:'Saigon Heat',ai:'🔥',time:'06/04/2025 – 18:30',venue:'NTĐ Cần Thơ'},
+{id:11,league:'NBA',status:'up',home:'Denver Nuggets',hi:'⛰️',away:'LA Lakers',ai:'💜',time:'07/04/2025 – 09:00',venue:'Ball Arena'},
+{id:12,league:'NBA',status:'up',home:'Golden State Warriors',hi:'🌉',away:'Boston Celtics',ai:'☘️',time:'08/04/2025 – 09:30',venue:'Chase Center'},
+{id:13,league:'EuroLeague',status:'up',home:'Real Madrid',hi:'👑',away:'FC Barcelona',ai:'🔵',time:'10/04/2025 – 02:00',venue:'WiZink Center'},
+{id:14,league:'NBL Vietnam',status:'up',home:'Nha Trang Dolphins',hi:'🐬',away:'Thang Long Warriors',ai:'⚔️',time:'12/04/2025 – 19:00',venue:'NTĐ Nha Trang'}
+];
+
+// ===================== ROSTER DATA =====================
+const TEAMS = [
+{name:'Saigon Heat',icon:'🔥',league:'NBL Vietnam',city:'TP. Hồ Chí Minh',coach:'Ban HLV Saigon Heat',players:[['Nguyễn Duy Hùng','SG','15.2 PTS'],['Trần Minh Khoa','PG','6.1 AST'],['Lê Hoàng Phúc','SF','11.4 PTS'],['Phạm Quốc Bảo','PF','7.8 REB'],['Võ Đức Thịnh','C','1.9 BLK']]},
+{name:'Hanoi Buffaloes',icon:'🐃',league:'NBL Vietnam',city:'Hà Nội',coach:'Ban HLV Hanoi Buffaloes',players:[['Đinh Thanh Liêm','PG','5.4 AST'],['Ngô Văn Tùng','SG','12.7 PTS'],['Bùi Anh Tuấn','SF','10.1 PTS'],['Hoàng Gia Huy','PF','6.9 REB'],['Đỗ Mạnh Cường','C','8.2 REB']]},
+{name:'Danang Dragons',icon:'🐉',league:'NBL Vietnam',city:'Đà Nẵng',coach:'Ban HLV Danang Dragons',players:[['Lý Thành Đạt','PG','5.9 AST'],['Mai Văn Long','SG','13.0 PTS'],['Trịnh Quang Vinh','SF','9.8 PTS'],['Châu Minh Trí','PF','7.1 REB'],['Phan Hữu Nghĩa','C','1.5 BLK']]},
+{name:'Cantho Catfish',icon:'🐟',league:'NBL Vietnam',city:'Cần Thơ',coach:'Ban HLV Cantho Catfish',players:[['Huỳnh Tấn Lộc','PG','4.8 AST'],['Tạ Công Danh','SG','11.6 PTS'],['Lâm Chí Thanh','SF','10.3 PTS'],['Dương Hải Nam','PF','6.4 REB'],['Kiều Bá Sơn','C','7.7 REB']]},
+{name:'Thang Long Warriors',icon:'⚔️',league:'NBL Vietnam',city:'Hà Nội',coach:'Ban HLV Thang Long Warriors',players:[['Vũ Hoàng Nam','PG','5.2 AST'],['Đặng Tiến Dũng','SG','12.1 PTS'],['Cao Minh Quân','SF','9.5 PTS'],['Tô Văn Hiếu','PF','6.8 REB'],['Lương Đình Phong','C','1.7 BLK']]},
+{name:'Nha Trang Dolphins',icon:'🐬',league:'NBL Vietnam',city:'Nha Trang',coach:'Ban HLV Nha Trang Dolphins',players:[['Hồ Quang Hải','PG','5.0 AST'],['Nguyễn Thế Anh','SG','11.9 PTS'],['Trương Văn Kiệt','SF','9.2 PTS'],['Lê Đức Mạnh','PF','6.6 REB'],['Phùng Tất Thắng','C','7.4 REB']]},
+{name:'LA Lakers',icon:'💜',league:'NBA',city:'Los Angeles',coach:'JJ Redick',players:[['LeBron James','SF','24.4 PTS'],['Luka Dončić','PG','28.2 PTS'],['Austin Reaves','SG','20.2 PTS'],['Rui Hachimura','PF','13.1 PTS'],['Jaxson Hayes','C','5.4 REB']]},
+{name:'Boston Celtics',icon:'☘️',league:'NBA',city:'Boston',coach:'Joe Mazzulla',players:[['Jayson Tatum','SF','26.8 PTS'],['Jaylen Brown','SG','22.2 PTS'],['Jrue Holiday','PG','11.1 PTS'],['Kristaps Porziņģis','C','19.5 PTS'],['Derrick White','SG','16.4 PTS']]},
+{name:'Golden State Warriors',icon:'🌉',league:'NBA',city:'San Francisco',coach:'Steve Kerr',players:[['Stephen Curry','PG','24.5 PTS'],['Jimmy Butler','SF','17.7 PTS'],['Draymond Green','PF','6.1 REB'],['Brandin Podziemski','SG','11.7 PTS'],['Kevon Looney','C','6.0 REB']]},
+{name:'Denver Nuggets',icon:'⛰️',league:'NBA',city:'Denver',coach:'Ban HLV Denver Nuggets',players:[['Nikola Jokić','C','29.6 PTS'],['Jamal Murray','PG','21.4 PTS'],['Michael Porter Jr.','SF','18.2 PTS'],['Aaron Gordon','PF','14.7 PTS'],['Christian Braun','SG','15.4 PTS']]},
+{name:'Real Madrid',icon:'👑',league:'EuroLeague',city:'Madrid',coach:'Chus Mateo',players:[['Facundo Campazzo','PG','5.9 AST'],['Mario Hezonja','SF','13.5 PTS'],['Walter Tavares','C','6.8 REB'],['Džanan Musa','SG','12.2 PTS'],['Gabriel Deck','PF','8.4 PTS']]},
+{name:'FC Barcelona',icon:'🔵',league:'EuroLeague',city:'Barcelona',coach:'Joan Peñarroya',players:[['Kevin Punter','SG','15.4 PTS'],['Jabari Parker','PF','10.6 PTS'],['Tomáš Satoranský','PG','4.8 AST'],['Jan Veselý','C','5.1 REB'],['Willy Hernangómez','C','10.9 PTS']]}
+];
+
+// ===================== STATE =====================
+const ST = {hlLeague:'Tất cả',hlType:'Tất cả',newsCat:'Tất cả',guideLvl:'Tất cả',guideTopic:'Tất cả',schStatus:'all',schLeague:'Tất cả',rosterLeague:'Tất cả',team:0};
+const $ = id => document.getElementById(id);
+const uniq = (arr,key) => ['Tất cả',...new Set(arr.map(x=>x[key]))];
+const HL_BADGE = {'NBA':'bb','NBL Vietnam':'bn','EuroLeague':'be'};
+const LVL_CLS = {'Cơ bản':'lv-b','Trung cấp':'lv-m','Nâng cao':'lv-a'};
+const PAGE_NAMES = {home:'Trang chủ',hl:'Highlight',news:'Tin tức',guide:'Kỹ thuật',sch:'Lịch thi đấu',roster:'Đội hình',forum:'Diễn đàn'};
+const norm = s => (s||'').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+const strip = h => h.replace(/<[^>]+>/g,' ');
+
+// ===================== LOG =====================
+function log(msg,type='act'){
+  const b=$('logb'); const e=b.querySelector('.lempty'); if(e) e.remove();
+  const t=new Date().toLocaleTimeString('vi-VN');
+  const d=document.createElement('div'); d.className='le '+type;
+  d.innerHTML=`<span class="lt">${t}</span><span class="lm"></span>`;
+  d.querySelector('.lm').textContent=msg;
+  b.prepend(d);
+}
+
+// ===================== NAVIGATION =====================
+function gp(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  const pg=$('page-'+p); if(!pg) return;
+  pg.classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.dataset.p===p));
+  if(p==='forum'){ F.cur=null; fRender(); }
+  window.scrollTo({top:0,behavior:'smooth'});
+  log('Chuyển trang: '+PAGE_NAMES[p],'nav');
+}
+
+// ===================== CHIPS =====================
+function chips(id,items,cur,onPick,labels){
+  const el=$(id); el.innerHTML='';
+  items.forEach(v=>{
+    const c=document.createElement('span');
+    c.className='chip'+(v===cur?' on':'');
+    c.textContent=labels?labels[v]:v;
+    c.onclick=()=>onPick(v);
+    el.appendChild(c);
+  });
+}
+
+// ===================== CARDS =====================
+function hlCard(h){
+  return `<div class="card" onclick="openHL(${h.id})"><div class="c-img">${h.icon}</div><div class="c-body">
+  <span class="c-badge ${HL_BADGE[h.league]||'bh'}">${h.league}</span> <span class="c-badge bh">${h.type}</span>
+  <div class="c-title">${h.title}</div><div class="c-sum">${h.summary}</div>
+  <div class="c-meta"><span>📅 ${h.date}</span><span class="c-read">Đọc tiếp →</span></div></div></div>`;
+}
+function newsCard(n){
+  return `<div class="card" onclick="openNews(${n.id})"><div class="c-img">${n.icon}</div><div class="c-body">
+  <span class="c-badge ${n.badge}">${n.cat}</span>
+  <div class="c-title">${n.title}</div><div class="c-sum">${n.summary}</div>
+  <div class="c-meta"><span>📅 ${n.date} · ⏱ ${n.read}</span><span class="c-read">Đọc tiếp →</span></div></div></div>`;
+}
+function guideCard(g){
+  return `<div class="card" onclick="openGuide(${g.id})"><div class="c-img">${g.icon}<span class="glvl ${LVL_CLS[g.lvl]}">${g.lvl}</span></div><div class="c-body">
+  <span class="c-badge bd">${g.topic}</span>
+  <div class="c-title">${g.title}</div><div class="c-sum">${g.summary}</div>
+  <div class="c-meta"><span>📚 ${g.lvl}</span><span class="c-read">Học ngay →</span></div></div></div>`;
+}
+const empty = msg => `<p style="color:var(--lg);grid-column:1/-1;padding:2rem 0;text-align:center">${msg}</p>`;
+
+// ===================== RENDER: HIGHLIGHT =====================
+function renderHL(){
+  chips('hlLeague',uniq(HL,'league'),ST.hlLeague,v=>{ST.hlLeague=v;log('Lọc highlight theo giải: '+v);renderHL()});
+  chips('hlType',uniq(HL,'type'),ST.hlType,v=>{ST.hlType=v;log('Lọc highlight theo loại: '+v);renderHL()});
+  const list=HL.filter(h=>(ST.hlLeague==='Tất cả'||h.league===ST.hlLeague)&&(ST.hlType==='Tất cả'||h.type===ST.hlType));
+  $('hlGrid').innerHTML=list.length?list.map(hlCard).join(''):empty('Không có highlight phù hợp.');
+}
+
+// ===================== RENDER: NEWS =====================
+function renderNews(){
+  chips('newsCat',uniq(NEWS,'cat'),ST.newsCat,v=>{ST.newsCat=v;log('Lọc tin tức: '+v);renderNews()});
+  const q=norm($('newsSearch').value.trim());
+  const list=NEWS.filter(n=>(ST.newsCat==='Tất cả'||n.cat===ST.newsCat)&&(!q||norm(n.title+' '+n.summary).includes(q)));
+  $('newsGrid').innerHTML=list.length?list.map(newsCard).join(''):empty('Không tìm thấy tin tức phù hợp.');
+}
+
+// ===================== RENDER: GUIDE =====================
+function renderGuide(){
+  chips('guideLvl',['Tất cả','Cơ bản','Trung cấp','Nâng cao'],ST.guideLvl,v=>{ST.guideLvl=v;log('Lọc kỹ thuật theo cấp độ: '+v);renderGuide()});
+  chips('guideTopic',uniq(GUIDE,'topic'),ST.guideTopic,v=>{ST.guideTopic=v;log('Lọc kỹ thuật theo chủ đề: '+v);renderGuide()});
+  const list=GUIDE.filter(g=>(ST.guideLvl==='Tất cả'||g.lvl===ST.guideLvl)&&(ST.guideTopic==='Tất cả'||g.topic===ST.guideTopic));
+  $('guideGrid').innerHTML=list.length?list.map(guideCard).join(''):empty('Không có bài học phù hợp.');
+}
+
+// ===================== RENDER: SCHEDULE =====================
+const SCH_LBL={all:'Tất cả',live:'🔴 Đang diễn ra',done:'✅ Đã kết thúc',up:'⏳ Sắp diễn ra'};
+function renderSch(){
+  chips('schStatus',['all','live','done','up'],ST.schStatus,v=>{ST.schStatus=v;log('Lọc lịch thi đấu: '+SCH_LBL[v]);renderSch()},SCH_LBL);
+  chips('schLeague',uniq(SCH,'league'),ST.schLeague,v=>{ST.schLeague=v;log('Lọc lịch theo giải: '+v);renderSch()});
+  const list=SCH.filter(m=>(ST.schStatus==='all'||m.status===ST.schStatus)&&(ST.schLeague==='Tất cả'||m.league===ST.schLeague));
+  if(!list.length){$('schList').innerHTML=empty('Không có trận đấu phù hợp.');return}
+  const groups=[['live','🔴 Đang diễn ra'],['up','⏳ Sắp diễn ra'],['done','✅ Kết quả']];
+  $('schList').innerHTML=groups.map(([s,t])=>{
+    const ms=list.filter(m=>m.status===s); if(!ms.length) return '';
+    return `<div class="dh">${t}</div><div class="ml">${ms.map(matchCard).join('')}</div>`;
+  }).join('');
+}
+function matchCard(m){
+  const hasScore=m.status!=='up';
+  const det=hasScore?`<div class="mdet" id="det${m.id}"><div class="qr">
+    <span class="ql">ĐỘI</span><span class="ql">Q1</span><span class="ql">Q2</span><span class="ql">Q3</span><span class="ql">Q4</span><span class="ql">TỔNG</span>
+    <span class="qv">${m.hi}</span>${m.q.map(x=>`<span class="qv">${x[0]}</span>`).join('')}<span class="qv" style="color:var(--orange)">${m.hs}</span>
+    <span class="qv">${m.ai}</span>${m.q.map(x=>`<span class="qv">${x[1]}</span>`).join('')}<span class="qv" style="color:var(--orange)">${m.as}</span>
+  </div><div class="mt" style="margin-top:.5rem">📍 ${m.venue}</div></div>`:'';
+  return `<div><div class="mc ${m.status==='live'?'live':''}">
+    <div class="team"><div class="tlog">${m.hi}</div><div><div class="tnm">${m.home}</div><div class="tlg">${m.league} · Sân nhà</div></div></div>
+    <div class="sc">${m.status==='live'?'<span class="lbdg">Live</span>':''}
+      <div class="sco">${hasScore?m.hs+' - '+m.as:'VS'}</div><div class="mt">${m.time}</div>
+      ${hasScore?`<button class="bdt" onclick="toggleDet(${m.id})">Chi tiết</button>`:`<div class="mt">📍 ${m.venue}</div>`}</div>
+    <div class="team aw"><div class="tlog">${m.ai}</div><div><div class="tnm">${m.away}</div><div class="tlg">${m.league} · Sân khách</div></div></div>
+  </div>${det}</div>`;
+}
+function toggleDet(id){
+  const d=$('det'+id); const open=d.style.display==='block';
+  d.style.display=open?'none':'block';
+  const m=SCH.find(x=>x.id===id);
+  if(!open) log(`Xem chi tiết: ${m.home} vs ${m.away}`);
+}
+
+// ===================== RENDER: ROSTER =====================
+function renderRoster(){
+  chips('rosterLeague',uniq(TEAMS,'league'),ST.rosterLeague,v=>{ST.rosterLeague=v;ST.team=0;log('Lọc đội theo giải: '+v);renderRoster()});
+  const teams=TEAMS.filter(t=>ST.rosterLeague==='Tất cả'||t.league===ST.rosterLeague);
+  if(ST.team>=teams.length) ST.team=0;
+  const tabs=$('teamTabs'); tabs.innerHTML='';
+  teams.forEach((t,i)=>{
+    const b=document.createElement('button');
+    b.className='ttab'+(i===ST.team?' on':''); b.textContent=t.icon+' '+t.name;
+    b.onclick=()=>{ST.team=i;log('Xem đội hình: '+t.name);renderRoster()};
+    tabs.appendChild(b);
+  });
+  const t=teams[ST.team];
+  $('teamInfo').innerHTML=`<div class="tbox"><div class="tlog" style="width:60px;height:60px;font-size:2rem">${t.icon}</div><div>
+    <h3 style="font-size:1.2rem">${t.name}</h3><div style="color:var(--lg);font-size:.85rem">🏆 ${t.league} · 📍 ${t.city} · 🎓 HLV: ${t.coach}</div></div></div>`;
+  $('rosterGrid').innerHTML=t.players.map(([n,pos,st])=>{
+    const ini=n.split(' ').filter(Boolean).slice(-2).map(w=>w[0]).join('');
+    return `<div class="pc"><div class="pav">${ini}</div><div class="pnm">${n}</div><div class="pps">${pos}</div><div class="pst">${st}</div></div>`;
+  }).join('');
+}
+
+// ===================== MODAL =====================
+function showM(cat,title,meta,content){
+  $('Mi').innerHTML=`<div class="m-cat">${cat}</div><h2>${title}</h2><div class="m-meta">${meta}</div><div class="m-body">${content}</div>`;
+  $('M').classList.add('open'); $('M').scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+function closeM(){ $('M').classList.remove('open'); document.body.style.overflow=''; }
+function openHL(id){ const h=HL.find(x=>x.id===id); if(!h) return;
+  showM(h.league+' · '+h.type,h.title,`<span>📅 ${h.date}</span><span>${h.icon} Highlight</span>`,h.content); log('Đọc highlight: '+h.title); }
+function openNews(id){ const n=NEWS.find(x=>x.id===id); if(!n) return;
+  showM(n.cat,n.title,`<span>📅 ${n.date}</span><span>⏱ ${n.read} đọc</span>`,n.content); log('Đọc tin: '+n.title); }
+function openGuide(id){ const g=GUIDE.find(x=>x.id===id); if(!g) return;
+  showM(g.topic+' · '+g.lvl,g.title,`<span>📚 ${g.lvl}</span><span>${g.icon} ${g.topic}</span>`,g.content); log('Học kỹ thuật: '+g.title); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeM(); });
+
+// ===================== GLOBAL SEARCH =====================
+let _st;
+function globalSearch(){
+  clearTimeout(_st);
+  _st=setTimeout(()=>{
+    const raw=$('gSearch').value.trim(); const q=norm(raw);
+    if(!q) return;
+    const hit=a=>a.filter(x=>norm(x.title+' '+x.summary+' '+strip(x.content||'')).includes(q));
+    const h=hit(HL),n=hit(NEWS),g=hit(GUIDE);
+    log(`Tìm "${raw}": ${h.length} highlight, ${n.length} tin, ${g.length} kỹ thuật`,'srch');
+    const sec=(t,arr,fn)=>arr.length?`<h3>${t} (${arr.length})</h3><div class="g3" style="margin-bottom:1rem">${arr.map(fn).join('')}</div>`:'';
+    const body=(h.length+n.length+g.length)?sec('⚡ Highlight',h,hlCard)+sec('📰 Tin tức',n,newsCard)+sec('📚 Kỹ thuật',g,guideCard):'<p>Không tìm thấy kết quả nào.</p>';
+    showM('Tìm kiếm',`Kết quả cho "${raw.replace(/[<>&"]/g,'')}"`,`<span>🔎 ${h.length+n.length+g.length} kết quả</span>`,body);
+  },500);
+}
+
+// ===================== INIT =====================
+function init(){
+  $('homeHL').innerHTML=HL.slice(0,6).map(hlCard).join('');
+  $('homeNews').innerHTML=NEWS.slice(0,6).map(newsCard).join('');
+  const nums=document.querySelectorAll('.statsbar .snum');
+  [HL.length,NEWS.length,GUIDE.length,SCH.length,TEAMS.length].forEach((v,i)=>{ if(nums[i]) nums[i].textContent=v; });
+  renderHL(); renderNews(); renderGuide(); renderSch(); renderRoster();
+}
+
+// ===================== BÌNH LUẬN MẪU =====================
+// Mỗi dòng: [tên ('' = ẩn danh), phe ('a'|'b'|''), số thích, số giờ trước mốc, nội dung]
+const SEED_BASE = Date.UTC(2026,10,30,12,0,0);
+const SEED = {
+d1:[
+["Minh Khoa","a",42,2,"6 lần vào chung kết, 6 lần vô địch, 6 lần Finals MVP. Không cần nói thêm gì nữa."],
+["","b",35,3,"LeBron vô địch với 3 đội khác nhau, đội nào cũng phải tự gánh. Jordan có Pippen và Phil Jackson suốt."],
+["Tuấn Anh","b",28,5,"Ghi điểm nhiều nhất lịch sử, top assist mọi thời đại, chơi hơn 20 mùa. Bền bỉ như vậy là vô đối."],
+["Hoàng Long","a",31,6,"Jordan chưa bao giờ để trận chung kết nào kéo đến game 7. Đó là bản lĩnh của người vĩ đại nhất."],
+["","a",19,8,"Hỏi bất kỳ cầu thủ NBA nào lớn lên thập niên 2000, thần tượng của họ đều là Jordan."],
+["Thu Trang","b",22,9,"Thua chung kết vẫn tốt hơn bị loại sớm mà. Vào được 10 lần Finals đã là kỷ lục khủng khiếp rồi."],
+["Đức Anh","a",17,11,"Jordan còn là Cầu thủ phòng ngự xuất sắc nhất năm 1988. Công thủ toàn diện hiếm ai bằng."],
+["","b",14,13,"Mình thấy so sánh khác thời đại khó lắm. Nhưng xét toàn bộ sự nghiệp thì LeBron nhỉnh hơn."],
+["Bảo Ngọc","a",12,15,"Xem lại The Last Dance là hiểu vì sao Jordan là GOAT. Tinh thần chiến thắng không ai sánh được."],
+["Quang Huy","b",20,18,"40 tuổi vẫn chơi ở đẳng cấp All-Star. Jordan ở tuổi đó đã giải nghệ lâu rồi."],
+["","",9,20,"Cả hai đều là huyền thoại, cãi nhau chi cho mệt 😅"],
+["Phúc Lâm","a",11,24,"Jordan 10 lần vua ghi điểm. Áp đảo kiểu đó thì không ai làm lại được."],
+["Mai Anh","b",16,27,"LeBron có IQ bóng rổ cao nhất lịch sử, đọc trận như HLV vậy."],
+["","a",8,31,"Nhắc tới bóng rổ là cả thế giới nghĩ ngay tới số 23 của Bulls."],
+["Gia Bảo","b",10,36,"Ngược dòng 1-3 trước Warriors 73 trận thắng năm 2016 là thành tích đỉnh nhất lịch sử Finals."]
+],
+d2:[
+["Văn Hiếu","a",25,1,"Trận nào cũng như nhau: chuyền ra ngoài, ném 3. Hết hẳn những pha post-up đẹp mắt ngày xưa."],
+["","b",30,2,"Cú ném logo 3 của Curry đẹp hơn bất kỳ pha post-up nào. Bóng rổ đang hay hơn đó chứ."],
+["Ngọc Hân","b",18,4,"Toán học rõ ràng: 3 điểm hiệu quả hơn ném tầm trung. Các đội chỉ đang chơi thông minh hơn thôi."],
+["Trọng Nghĩa","a",21,5,"Có những trận cả đội ném trượt 30 quả 3 điểm, xem chán kinh khủng."],
+["","a",15,7,"Trung phong bây giờ cũng phải ném 3, mất hết bản sắc vị trí rồi."],
+["Hải Đăng","b",12,9,"Sân thoáng hơn thì các pha đột phá lên rổ cũng nhiều hơn. Dunk vẫn còn đầy ra."],
+["Khánh Linh","b",14,10,"Ném 3 cho cầu thủ thấp cơ hội tỏa sáng. Không cần cao 2m1 mới làm ngôi sao."],
+["","a",11,12,"NBA nên lùi vạch 3 điểm ra xa thêm chút để cân bằng lại."],
+["Thành Đạt","",7,14,"Mình nghĩ vấn đề không phải 3 điểm mà là các đội copy nhau quá nhiều."],
+["Lan Phương","b",13,17,"Comeback 15-20 điểm giờ xảy ra thường xuyên nhờ 3 điểm, kịch tính hơn hẳn."],
+["","a",9,19,"Hồi xưa mỗi đội có một phong cách riêng, giờ đội nào cũng giống đội nào."],
+["Duy Mạnh","b",10,22,"Ở sân trường tụi mình cũng tập ném 3 nhiều hơn, vui mà."],
+["Phương Thảo","a",6,26,"Bóng rổ cần sự đa dạng. Ném 3 hay nhưng đừng để nó thành tất cả."],
+["","b",8,30,"Ai bảo nhàm chán thì xem lại trận Curry ném 10 quả 3 trong một hiệp đi."],
+["Kim Ngân","a",5,35,"Mình thích xem các pha mid-range kiểu Kobe hơn. Tiếc là giờ hiếm quá."]
+],
+d3:[
+["Hùng Cường","a",27,2,"Thập niên 90 lên rổ là bị đánh thẳng tay. Giờ chạm nhẹ đã có còi."],
+["","b",24,3,"Cầu thủ bây giờ to cao, nhanh, ném xa hơn hẳn. Đưa đội 90 sang bây giờ là thua."],
+["Minh Tú","a",19,5,"Bad Boys Pistons, Knicks của Riley... phòng thủ thời đó là chiến tranh thực sự."],
+["Thanh Tâm","b",16,6,"Luật hand-checking bị bỏ là để bóng rổ đẹp hơn, chứ không phải cầu thủ yếu hơn."],
+["","a",13,8,"Hồi đó không có load management, ngôi sao chơi đủ 82 trận."],
+["Việt Hoàng","b",18,10,"Khoa học thể thao, dinh dưỡng bây giờ vượt xa. Thể lực cầu thủ hiện đại là khủng khiếp."],
+["Như Quỳnh","a",11,12,"Xem lại trận Knicks – Heat 1997 mà xem, ẩu đả liên tục. Khốc liệt thật sự."],
+["","b",10,14,"Khốc liệt không có nghĩa là hay. Bạo lực đâu phải bóng rổ."],
+["Anh Khôi","b",14,16,"Phòng thủ hiện đại phải che cả vạch 3 điểm, di chuyển nhiều gấp đôi thập niên 90."],
+["Bích Ngọc","a",9,19,"Thời 90 mỗi đội có trung phong khủng: Shaq, Olajuwon, Ewing, Robinson. Dưới rổ là chiến trường."],
+["","",7,22,"Mỗi thời một kiểu, không so được đâu các bạn."],
+["Tấn Phát","b",8,25,"Thời đó giải chỉ có 27-29 đội, cạnh tranh ít hơn giờ nhiều."],
+["Hồng Nhung","a",6,29,"Ông mình xem bóng rổ từ thập niên 90 bảo giờ cầu thủ hiền quá 😂"],
+["","b",9,33,"Cầu thủ quốc tế giờ chiếm 1/4 giải, chất lượng chung cao hơn rất nhiều."],
+["Đăng Khoa","a",5,40,"Tinh thần chiến đấu thập niên 90 là thứ bóng rổ hiện đại đang thiếu."]
+],
+d4:[
+["Quốc Bảo","a",22,1,"Ngoại binh giỏi thì cầu thủ nội tập cùng cũng tiến bộ nhanh hơn."],
+["","b",26,2,"Tăng ngoại binh thì cầu thủ trẻ Việt Nam lấy đâu thời gian ra sân?"],
+["Thùy Dung","a",15,4,"Trận đấu chất lượng cao thì khán giả mới tới sân. Giải có tiền mới phát triển được."],
+["Văn Toàn","b",19,6,"Đội tuyển quốc gia mới là mục tiêu. Phải ưu tiên cầu thủ nội."],
+["","a",12,7,"Nhật, Philippines dùng nhiều ngoại binh và nhập tịch mà bóng rổ vẫn phát triển mạnh."],
+["Thảo Vy","b",14,9,"Nhiều đội gần như chỉ chuyền cho ngoại binh, cầu thủ nội đứng nhìn. Không ổn."],
+["Minh Nhật","",8,11,"Quan trọng là giới hạn số ngoại binh trên sân cùng lúc, không phải tổng số."],
+["","b",11,13,"Đầu tư vào đào tạo trẻ mới bền vững. Ngoại binh chỉ là giải pháp ngắn hạn."],
+["Hữu Phước","a",10,15,"Cầu thủ gốc Việt từ nước ngoài về cũng giúp giải hay hơn nhiều."],
+["Ánh Dương","b",9,18,"Mình thích xem cầu thủ Việt Nam tỏa sáng hơn, có cảm giác gần gũi."],
+["","a",7,21,"Không có ngoại binh thì trình độ giải đứng yên mãi."],
+["Tiến Đạt","b",8,24,"Chi phí ngoại binh cao, đội nhỏ không cạnh tranh nổi, giải sẽ mất cân bằng."],
+["Diệu Linh","a",6,27,"Học từ người giỏi hơn là cách nhanh nhất để tiến bộ."],
+["","b",5,31,"Giữ như hiện tại là hợp lý rồi, đừng tăng thêm."],
+["Công Minh","a",4,38,"Cứ để thị trường quyết định, đội nào muốn đầu tư thì đầu tư."]
+],
+d5:[
+["Trung Kiên","a",20,1,"Chiều cao không tập được. Kỹ năng thì ai chăm chỉ cũng có."],
+["","b",29,2,"Curry, Chris Paul, Iverson đều thấp hơn mặt bằng NBA mà vẫn thành huyền thoại."],
+["Ngọc Mai","b",17,4,"Cao mà không có kỹ thuật thì chỉ đứng dưới rổ chờ bóng thôi."],
+["Đình Phong","a",16,5,"Thống kê cho thấy cầu thủ NBA trung bình cao gần 2m. Cao là điều kiện cần."],
+["","b",13,7,"Ở cấp trường thì kỹ năng quyết định hết. Mình 1m65 vẫn đá chính đội lớp."],
+["Hoài Nam","a",12,9,"Wembanyama cao 2m2 mà còn dẫn bóng như hậu vệ. Cao cộng kỹ năng thì vô đối."],
+["Thanh Hương","b",11,11,"Tư duy chơi bóng và khả năng đọc trận còn quan trọng hơn cả chiều cao lẫn kỹ thuật."],
+["","",8,13,"Cả hai đều cần, nhưng thiếu cái nào thì bù bằng cái kia được."],
+["Bá Thịnh","a",10,15,"Tranh rebound, block, phòng thủ dưới rổ... cao là lợi thế quá lớn."],
+["Cẩm Tú","b",9,18,"Muggsy Bogues cao 1m60 chơi 14 mùa NBA. Kỹ năng và quyết tâm là tất cả."],
+["","a",7,21,"Đội cao hơn thường thắng trong tranh chấp bóng bật bảng, mà thắng rebound là thắng trận."],
+["Long Vũ","b",8,24,"Bóng rổ hiện đại cần tốc độ và ném xa, chiều cao không còn quá quan trọng."],
+["Yến Nhi","b",6,28,"Mình thấy kỹ năng giúp chơi bóng lâu dài hơn, cao mà chậm thì khó theo kịp."],
+["","a",5,32,"Các tuyển trạch viên vẫn đo chiều cao và sải tay đầu tiên đó thôi."],
+["Hiếu Nghĩa","b",4,39,"Chăm tập ném 500 quả mỗi ngày thì chiều cao chẳng là gì."]
+],
+d6:[
+["Phương Nam","a",18,1,"Xem các siêu sao đá cặp với nhau là trải nghiệm đáng tiền nhất."],
+["","b",24,2,"Biết trước nhà vô địch từ đầu mùa thì xem làm gì nữa?"],
+["Hữu Tài","b",19,4,"Warriors có Kevin Durant năm 2017 làm cả giải mất hết kịch tính."],
+["Thu Hà","a",13,6,"Các siêu đội hình tạo ra phản diện, mà có phản diện thì giải mới hấp dẫn."],
+["","b",15,8,"Đội thị trường nhỏ không bao giờ cạnh tranh được với siêu đội hình của thành phố lớn."],
+["Kiến Văn","a",10,10,"Cầu thủ có quyền chọn nơi mình muốn chơi. Đó là tự do."],
+["Hà My","",7,12,"Mình thấy luật trần lương mới đã hạn chế siêu đội hình phần nào rồi."],
+["","a",9,14,"Lakers thập niên 80 và Celtics thập niên 60 cũng là siêu đội hình mà, chẳng có gì mới."],
+["Đức Huy","b",12,16,"Nuggets vô địch 2023 bằng cầu thủ tự đào tạo, đó mới là câu chuyện đẹp."],
+["Mỹ Duyên","b",8,19,"Mình thích đội nào có chiến thuật và đồng đội gắn bó hơn là gom sao."],
+["","a",6,22,"Rating truyền hình cao nhất luôn là khi có siêu đội hình. Khán giả đã chọn rồi."],
+["Quang Minh","b",7,25,"Mất cân bằng lâu dài thì người hâm mộ đội yếu sẽ bỏ đi hết."],
+["Thúy An","a",5,29,"Superteam đâu chắc vô địch, nhiều đội gom sao xong thất bại thảm hại."],
+["","b",6,34,"Mùa giải nhiều đội vô địch khác nhau mới là mùa giải hay."],
+["Nhật Minh","a",4,41,"Đội nào cũng muốn có siêu sao, chỉ là ai làm được thôi."]
+],
+d7:[
+["Thế Vinh","a",30,1,"Ăn vạ là gian lận, phải phạt tiền và phạt kỹ thuật ngay trên sân."],
+["","a",22,2,"Mỗi lần thấy cầu thủ ngã lăn ra như bị bắn là mình chuyển kênh."],
+["Hoa Lê","b",12,4,"Kiếm lỗi cũng là một kỹ năng, không phải cứ ngã là ăn vạ."],
+["Tuấn Kiệt","a",17,6,"Trẻ con xem rồi bắt chước, đá bóng rổ ở trường cũng ngã ầm ầm. Phải dẹp."],
+["","b",10,8,"Trọng tài khó phân biệt lắm, phạt nặng dễ oan cho cầu thủ bị phạm lỗi thật."],
+["Khải Hoàn","a",14,10,"Xem lại video sau trận rồi phạt tiền là cách công bằng nhất."],
+["Minh Châu","a",11,12,"Bóng đá có thẻ vàng cho ăn vạ, bóng rổ cũng nên vậy."],
+["","",6,14,"Mình thấy hiện tại NBA cũng có phạt rồi mà ít ai biết."],
+["Gia Huy","b",8,16,"Một chút diễn kịch cũng là một phần của thể thao chuyên nghiệp, đừng quá khắt khe."],
+["Ngọc Ánh","a",9,18,"Ăn vạ làm trận đấu bị gián đoạn liên tục, mất hết nhịp."],
+["","a",7,21,"Phạt kỹ thuật ngay tại chỗ, đảm bảo hết ai dám diễn."],
+["Văn Khánh","b",5,25,"Phòng thủ giờ đã bị luật hạn chế nhiều, cho họ chút lợi thế cũng được."],
+["Hải Yến","a",6,29,"Tinh thần thể thao quan trọng hơn chiến thắng bằng mọi giá."],
+["","b",4,33,"Phạt nặng quá thì cầu thủ không dám đứng chịu va chạm nữa."],
+["Thiện Nhân","a",5,40,"FIBA ở châu Âu xử lý ăn vạ khá tốt, NBA nên học theo."]
+],
+d8:[
+["Đông Hải","a",21,1,"82 trận quá nhiều, ngôi sao nghỉ suốt, mua vé xem mà không có họ."],
+["","b",18,2,"Giảm trận là giảm doanh thu, lương cầu thủ cũng giảm theo. Không ai chịu đâu."],
+["Hương Giang","a",16,4,"Ít trận hơn thì trận nào cũng quan trọng, cầu thủ sẽ chơi hết sức."],
+["Lê Duy","b",12,6,"Các kỷ lục thống kê lịch sử dựa trên 82 trận, đổi là mất hết giá trị so sánh."],
+["","a",14,8,"Chấn thương ngày càng nhiều, lịch thi đấu dày là nguyên nhân chính."],
+["Bảo Trâm","a",10,10,"66 hoặc 72 trận là con số hợp lý."],
+["Nam Phong","b",9,12,"Thời Jordan cũng 82 trận mà ngôi sao vẫn chơi đủ đó thôi."],
+["","",6,14,"Vấn đề là lịch back-to-back, giảm cái đó trước đã."],
+["Kim Chi","a",8,16,"In-Season Tournament đã thêm trận rồi, càng phải giảm mùa giải chính."],
+["Trí Dũng","b",7,19,"Fan mình ở Việt Nam xem càng nhiều trận càng vui 😄"],
+["","a",6,22,"Chất lượng hơn số lượng. Mình chỉ muốn xem trận hay."],
+["Ngọc Diệp","b",5,25,"Giảm trận thì các đài truyền hình sẽ đòi giảm tiền bản quyền."],
+["Hùng Vỹ","a",5,29,"Cầu thủ khỏe thì playoffs mới đỉnh cao."],
+["","b",4,33,"Đây là công việc của họ, lương cao như vậy thì chơi 82 trận là bình thường."],
+["Thanh Bình","a",3,40,"WNBA chỉ hơn 40 trận mà vẫn rất hấp dẫn."]
+],
+d9:[
+["Khắc Duy","a",19,1,"3x3 chỉ cần nửa sân và 6 người là chơi được. Phù hợp với trường mình quá."],
+["","b",23,2,"5x5 mới là bóng rổ thật sự, học chiến thuật và phối hợp đồng đội đầy đủ."],
+["Thùy Linh","a",15,4,"3x3 trận ngắn, nhịp nhanh, giờ ra chơi cũng đá xong một trận."],
+["Minh Quân","b",13,6,"Giải học sinh lớn đều đá 5x5, tập 3x3 thì đi thi bị lạ lẫm."],
+["","a",12,8,"3x3 là môn Olympic rồi, không phải bóng rổ hạng hai đâu."],
+["Bảo Anh","a",10,10,"Mỗi người được chạm bóng nhiều hơn, bạn mới chơi tiến bộ nhanh hơn."],
+["Phú Quý","b",9,12,"5x5 có nhiều vị trí, ai cũng tìm được vai trò hợp với mình."],
+["","",7,14,"Sao không kết hợp cả hai: tập 3x3, thi đấu 5x5?"],
+["Mai Chi","a",8,16,"Trường mình chỉ có một sân, đá 3x3 thì hai trận cùng lúc được."],
+["Đức Trọng","b",7,18,"Muốn ra đội tuyển chuyên nghiệp thì phải thạo 5x5."],
+["","a",6,21,"Nữ sinh trường mình thích 3x3 hơn vì ít áp lực."],
+["Hữu Đức","b",6,24,"Chiến thuật pick-and-roll, zone defense chỉ học được trong 5x5."],
+["Tường Vi","a",5,28,"3x3 dễ tổ chức giải liên lớp hơn nhiều."],
+["","b",4,32,"5x5 rèn thể lực tốt hơn vì sân dài và trận lâu."],
+["Gia Khang","a",3,39,"Cứ chơi là vui rồi, 3x3 hay 5x5 cũng được hết 🏀"]
+],
+d10:[
+["Nhật Long","a",28,1,"Curry thay đổi cả môn thể thao. Trẻ con khắp thế giới tập ném 3 vì anh ấy."],
+["","b",25,2,"Magic 5 chức vô địch, 3 MVP, chuyền bóng thiên tài. Hậu vệ dẫn bóng hay nhất vẫn là Magic."],
+["Hà Anh","a",17,4,"Curry là MVP duy nhất được bầu với 100% phiếu tuyệt đối."],
+["Quốc Việt","b",15,6,"Magic cao 2m06 mà chơi hậu vệ dẫn bóng, chưa ai làm được như vậy."],
+["","a",13,8,"4 chức vô địch với Warriors, đưa một đội bết bát thành triều đại."],
+["Thanh Vân","b",11,10,"Năm 1980, Magic là tân binh mà đá trung phong thay Kareem trong trận chung kết, ghi 42 điểm."],
+["Duy Khánh","a",12,12,"Curry giữ kỷ lục ném 3 điểm nhiều nhất lịch sử, bỏ xa người thứ hai."],
+["","",6,14,"Hai người chơi hai kiểu hoàn toàn khác nhau, mỗi người là vua một thời."],
+["Ngọc Trâm","b",9,16,"Showtime Lakers là đội bóng đẹp nhất mình từng xem lại."],
+["Hoàng Phúc","a",10,18,"Curry kéo phòng thủ ra tận giữa sân, mở không gian cho cả đội. Tầm ảnh hưởng không ai bằng."],
+["","b",7,21,"Magic trung bình hơn 11 kiến tạo một trận cả sự nghiệp. Quá khủng."],
+["Phương Linh","a",8,24,"Finals MVP 2022 đã khép lại mọi tranh cãi về Curry."],
+["Đại Nghĩa","b",6,28,"Đừng quên Magic thắng 5 chức vô địch trong 9 lần vào chung kết."],
+["","a",5,32,"Curry còn đang chơi, sự nghiệp còn có thể viết thêm."],
+["Bích Thủy","b",4,38,"Magic là người biến hậu vệ dẫn bóng thành vị trí điều khiển cả trận đấu."]
+]
+};
+function fSeed(id){
+  return (SEED[id]||[]).map((r,i)=>({uid:'seed',id:'s'+i,name:r[0]||null,anon:!r[0],side:r[1]||null,base:r[2],ts:SEED_BASE-r[3]*3600000,text:r[4],seed:true}));
+}
+
+// ===================== FORUM (DIỄN ĐÀN) =====================
+const DEB = [
+{id:'d1',icon:'🐐',tag:'NBA',title:'Michael Jordan hay LeBron James mới là GOAT?',
+desc:'Jordan 6/6 trận chung kết và chưa từng thua ở Finals. LeBron dẫn đầu lịch sử về tổng điểm và có sự nghiệp dài bền bỉ. Ai mới là cầu thủ vĩ đại nhất mọi thời đại?',a:'Michael Jordan',b:'LeBron James'},
+{id:'d2',icon:'🎯',tag:'Lối chơi',title:'Cơn sốt ném 3 điểm đang làm bóng rổ nhàm chán?',
+desc:'Các đội ném 3 điểm nhiều gấp đôi so với 15 năm trước. Có người cho rằng điều này làm lối chơi rập khuôn, người khác nói đây là sự tiến hóa tất yếu.',a:'Đúng, nhàm chán hơn',b:'Không, hấp dẫn hơn'},
+{id:'d3',icon:'📼',tag:'Lịch sử',title:'NBA thập niên 90 hay NBA hiện đại khốc liệt hơn?',
+desc:'Thập niên 90 nổi tiếng với phòng thủ rắn và va chạm mạnh. Bóng rổ hiện đại thì nhanh hơn, cầu thủ toàn diện hơn và kỹ năng ném rổ vượt trội.',a:'Thập niên 90',b:'Hiện đại'},
+{id:'d4',icon:'🇻🇳',tag:'NBL Vietnam',title:'Giải bóng rổ Việt Nam có nên tăng số ngoại binh?',
+desc:'Ngoại binh giúp nâng chất lượng trận đấu và thu hút khán giả, nhưng cũng có thể lấy mất thời gian thi đấu của cầu thủ nội.',a:'Nên tăng',b:'Không nên'},
+{id:'d5',icon:'📏',tag:'Kỹ thuật',title:'Chiều cao hay kỹ năng quan trọng hơn trong bóng rổ?',
+desc:'"Không thể dạy chiều cao" – nhưng nhiều cầu thủ thấp vẫn thành ngôi sao nhờ kỹ thuật và tư duy. Yếu tố nào quyết định hơn?',a:'Chiều cao',b:'Kỹ năng'},
+{id:'d6',icon:'🦸',tag:'NBA',title:'"Siêu đội hình" tốt hay xấu cho NBA?',
+desc:'Khi nhiều ngôi sao cùng về một đội, trận đấu đỉnh cao hơn nhưng giải đấu có thể mất cân bằng. Bạn đứng về phía nào?',a:'Tốt cho giải',b:'Xấu cho giải'},
+{id:'d7',icon:'🎭',tag:'Luật',title:'Ăn vạ (flopping) có nên bị phạt nặng hơn?',
+desc:'Có người coi ăn vạ là một phần "nghệ thuật" kiếm lỗi, người khác coi đó là gian lận làm xấu hình ảnh môn thể thao.',a:'Phạt nặng hơn',b:'Giữ như hiện tại'},
+{id:'d8',icon:'🗓️',tag:'NBA',title:'NBA có nên giảm số trận mùa giải từ 82 xuống?',
+desc:'Nhiều ngôi sao nghỉ trận để giữ sức. Giảm số trận giúp cầu thủ khỏe hơn, nhưng doanh thu và kỷ lục thống kê sẽ bị ảnh hưởng.',a:'Nên giảm',b:'Giữ 82 trận'},
+{id:'d9',icon:'🏫',tag:'Học sinh',title:'Trường học nên ưu tiên bóng rổ 3x3 hay 5x5?',
+desc:'3x3 cần ít người, sân nhỏ và đã là môn Olympic. 5x5 là bóng rổ truyền thống, rèn chiến thuật và tinh thần đồng đội đầy đủ hơn.',a:'3x3',b:'5x5'},
+{id:'d10',icon:'🌟',tag:'NBA',title:'Stephen Curry có phải hậu vệ dẫn bóng vĩ đại nhất?',
+desc:'Curry đã thay đổi cách cả thế giới chơi bóng rổ. Nhưng Magic Johnson với 5 chức vô địch và khả năng chuyền bóng thiên tài vẫn được nhiều người xếp trên.',a:'Stephen Curry',b:'Magic Johnson'}
+];
+const FMAX = 500, FMAX_PER_USER = 60;
+const F = {mode:'loading',db:null,user:null,uid:null,canWrite:false,isOwner:false,data:{},names:{},avatars:{},cur:null,sort:'new',side:'all',busy:{},loadTimer:null,stale:false};
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function fAgo(ts){
+  const s=Math.max(0,(Date.now()-ts)/1000);
+  if(s<60) return 'vừa xong'; if(s<3600) return Math.floor(s/60)+' phút trước';
+  if(s<86400) return Math.floor(s/3600)+' giờ trước'; if(s<604800) return Math.floor(s/86400)+' ngày trước';
+  return new Date(ts).toLocaleDateString('vi-VN');
+}
+// ---- Tổng hợp dữ liệu của một chủ đề ----
+function fTopic(id){
+  const docs=F.data[id]||{}; let a=0,b=0; const comments=[]; const likes={};
+  for(const [uid,d] of Object.entries(docs)){
+    if(d.vote==='a')a++; else if(d.vote==='b')b++;
+    (Array.isArray(d.likes)?d.likes:[]).forEach(k=>{likes[k]=(likes[k]||0)+1});
+    (Array.isArray(d.comments)?d.comments:[]).forEach(c=>{
+      if(c&&typeof c.text==='string'&&c.id) comments.push({uid,id:String(c.id),text:c.text.slice(0,FMAX),ts:+c.ts||0,side:d.vote||null,anon:c.anon===true});
+    });
+  }
+  fSeed(id).forEach(c=>{ comments.push(c); if(c.side==='a')a++; else if(c.side==='b')b++; });
+  comments.forEach(c=>c.likes=(c.base||0)+(likes[c.uid+':'+c.id]||0));
+  return {a,b,comments,mine:docs[F.uid]||null};
+}
+function fMyDoc(id){
+  const d=(F.data[id]||{})[F.uid]||{};
+  return {vote:d.vote||null,comments:Array.isArray(d.comments)?d.comments.slice():[],likes:Array.isArray(d.likes)?d.likes.slice():[]};
+}
+// ---- Lưu ----
+function fSaveLocal(){ try{ localStorage.setItem('hoopvn_forum',JSON.stringify(F.data)); }catch(e){} }
+async function fWrite(topicId,uid,doc){
+  if(!F.data[topicId]) F.data[topicId]={};
+  const prev=F.data[topicId][uid];
+  F.data[topicId][uid]=doc; fRender();
+  if(F.mode==='local'){ fSaveLocal(); return true; }
+  // Mỗi tài liệu chỉ ghi một lần một lúc
+  const key=topicId+'/'+uid;
+  const run=(F.busy[key]||Promise.resolve()).then(()=>F.db.doc(key).set(doc));
+  F.busy[key]=run.catch(()=>{});
+  try{ await run; return true; }
+  catch(e){
+    if(prev===undefined) delete F.data[topicId][uid]; else F.data[topicId][uid]=prev;
+    if(e&&e.code==='invalid_argument'){ F.canWrite=false; fToast('Bạn chỉ có quyền xem diễn đàn này.'); }
+    else if(e&&e.code==='quota_exceeded') fToast('Diễn đàn đã đầy dung lượng, không thể lưu thêm.');
+    else fToast('Không lưu được, vui lòng thử lại.');
+    fRender(); return false;
+  }
+}
+function fToast(msg){
+  const t=$('fToast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),3000);
+}
+// ---- Hành động ----
+async function fVote(side){
+  if(!F.canWrite) return fToast('Bạn chưa thể tham gia bình chọn.');
+  const id=F.cur, d=fMyDoc(id);
+  d.vote = d.vote===side ? null : side;
+  log(`Bình chọn "${DEB.find(x=>x.id===id).title}": ${d.vote?(d.vote==='a'?DEB.find(x=>x.id===id).a:DEB.find(x=>x.id===id).b):'bỏ chọn'}`);
+  await fWrite(id,F.uid,d);
+}
+async function fPost(){
+  if(!F.canWrite) return;
+  const ta=$('fText'); const text=ta.value.trim();
+  if(!text) return fToast('Hãy viết nội dung bình luận.');
+  if(text.length>FMAX) return fToast(`Bình luận tối đa ${FMAX} ký tự.`);
+  const id=F.cur, d=fMyDoc(id);
+  if(d.comments.length>=FMAX_PER_USER) return fToast(`Mỗi người tối đa ${FMAX_PER_USER} bình luận mỗi chủ đề. Xóa bớt bình luận cũ để viết thêm.`);
+  const anon=!!($('fAnon')&&$('fAnon').checked);
+  d.comments.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),text,ts:Date.now(),anon});
+  ta.value=''; fCount();
+  log('Bình luận trong: '+DEB.find(x=>x.id===id).title);
+  const ok=await fWrite(id,F.uid,d);
+  if(!ok) ta.value=text;
+}
+async function fLike(uid,cid){
+  if(!F.canWrite) return fToast('Bạn chưa thể thích bình luận.');
+  const id=F.cur, d=fMyDoc(id), k=uid+':'+cid, i=d.likes.indexOf(k);
+  if(i>=0) d.likes.splice(i,1); else d.likes.push(k);
+  await fWrite(id,F.uid,d);
+}
+async function fDel(uid,cid){
+  if(!confirm('Xóa bình luận này?')) return;
+  const id=F.cur, cur=(F.data[id]||{})[uid]; if(!cur) return;
+  const d={vote:cur.vote||null,comments:(cur.comments||[]).filter(c=>c.id!==cid),likes:(cur.likes||[]).slice()};
+  log('Xóa bình luận trong: '+DEB.find(x=>x.id===id).title);
+  await fWrite(id,uid,d);
+}
+function fOpen(id){ F.cur=id; F.side='all'; log('Mở chủ đề: '+DEB.find(x=>x.id===id).title); fRender(); window.scrollTo({top:0,behavior:'smooth'}); }
+function fBack(){ F.cur=null; fRender(); }
+function fCount(){ const t=$('fText'); if(t) $('fCnt').textContent=t.value.length+'/'+FMAX; }
+// ---- Tên người dùng ----
+let _fNameReq=null;
+async function fResolveNames(ids){
+  if(!F.user) return;
+  const need=ids.filter(i=>!(i in F.names)); if(!need.length||_fNameReq) return;
+  _fNameReq=F.user.profiles(need).then(ps=>{
+    need.forEach(i=>{ const p=ps&&ps[i]; F.names[i]=(p&&p.name)||'Thành viên'; F.avatars[i]=(p&&p.avatarUrl)||''; });
+  }).catch(()=>{ need.forEach(i=>F.names[i]='Thành viên'); }).finally(()=>{ _fNameReq=null; fRender(); });
+}
+function fName(uid){ if(F.mode==='local') return 'Bạn'; if(uid===F.uid) return (F.names[uid]||'Bạn')+' (bạn)'; return F.names[uid]||'Thành viên'; }
+// ---- Hiển thị ----
+function fBar(t,deb){
+  const tot=t.a+t.b, pa=tot?Math.round(t.a/tot*100):50, pb=tot?100-pa:50;
+  return `<div class="fbar"><div class="fbar-a" style="width:${pa}%"></div><div class="fbar-b" style="width:${pb}%"></div></div>
+  <div class="fbar-l"><span class="fa">${esc(deb.a)} · ${tot?pa+'%':'–'} (${t.a})</span><span class="fb">(${t.b}) ${tot?pb+'%':'–'} · ${esc(deb.b)}</span></div>`;
+}
+function fStatus(){
+  if(F.mode==='loading') return '<div class="fnote">⏳ Đang tải diễn đàn...</div>';
+  if(F.mode==='local') return '<div class="fnote">💾 Bạn đang mở bản lưu trên máy: bình luận chỉ lưu trong trình duyệt này. Mở trang đã xuất bản trên Claude để thảo luận cùng mọi người.</div>';
+  if(F.stale) return '<div class="fnote">⚠️ Chưa kết nối được dữ liệu diễn đàn, nội dung có thể chưa cập nhật.</div>';
+  if(!F.canWrite) return '<div class="fnote">👀 Bạn đang ở chế độ chỉ xem. Cần quyền Contributor (hoặc cao hơn) để bình chọn và bình luận.</div>';
+  return '';
+}
+function fRender(){
+  const root=$('forumRoot'); if(!root) return;
+  const st=fStatus();
+  if(!F.cur){
+    const ids=new Set();
+    root.innerHTML=st+`<div class="g3">${DEB.map(deb=>{
+      const t=fTopic(deb.id); t.comments.forEach(c=>ids.add(c.uid));
+      const last=t.comments.reduce((m,c)=>Math.max(m,c.ts),0);
+      return `<div class="card fcard" onclick="fOpen('${deb.id}')"><div class="c-body">
+        <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem"><span style="font-size:1.8rem">${deb.icon}</span><span class="c-badge be" style="margin:0">${esc(deb.tag)}</span></div>
+        <div class="c-title">${esc(deb.title)}</div>${fBar(t,deb)}
+        <div class="c-meta"><span>💬 ${t.comments.length} bình luận · 🗳️ ${t.a+t.b} phiếu${last?' · '+fAgo(last):''}</span><span class="c-read">Tham gia →</span></div></div></div>`;
+    }).join('')}</div>`;
+    return;
+  }
+  const deb=DEB.find(x=>x.id===F.cur), t=fTopic(deb.id);
+  fResolveNames([...new Set(t.comments.filter(c=>!c.seed).map(c=>c.uid).concat(F.uid?[F.uid]:[]))]);
+  const myVote=t.mine&&t.mine.vote, myLikes=new Set((t.mine&&t.mine.likes)||[]);
+  let list=t.comments.filter(c=>F.side==='all'||c.side===F.side);
+  list.sort(F.sort==='top'?(x,y)=>y.likes-x.likes||y.ts-x.ts:(x,y)=>y.ts-x.ts);
+  const anonOn=!!($('fAnon')&&$('fAnon').checked);
+  const ft=$('fText'), draft=ft?ft.value:'', foc=ft&&document.activeElement===ft, s0=ft?ft.selectionStart:0, s1=ft?ft.selectionEnd:0;
+  const dis=F.canWrite?'':'disabled';
+  root.innerHTML=st+`<button class="btn btn-g" style="font-size:.82rem;margin-bottom:1rem" onclick="fBack()">← Tất cả chủ đề</button>
+  <div class="ftopic">
+    <div style="display:flex;align-items:center;gap:.7rem;margin-bottom:.6rem"><span style="font-size:2.2rem">${deb.icon}</span><span class="c-badge be" style="margin:0">${esc(deb.tag)}</span></div>
+    <h2 style="font-size:clamp(1.15rem,2.6vw,1.6rem);margin-bottom:.6rem">${esc(deb.title)}</h2>
+    <p style="color:var(--lg);font-size:.92rem;margin-bottom:1.2rem">${esc(deb.desc)}</p>
+    <div class="fvotes">
+      <button class="fvote fa ${myVote==='a'?'on':''}" ${dis} onclick="fVote('a')">${myVote==='a'?'✔ ':''}${esc(deb.a)}</button>
+      <span class="fvs">VS</span>
+      <button class="fvote fb ${myVote==='b'?'on':''}" ${dis} onclick="fVote('b')">${myVote==='b'?'✔ ':''}${esc(deb.b)}</button>
+    </div>${fBar(t,deb)}
+    ${F.canWrite&&!myVote?'<div class="mt" style="margin-top:.4rem">Chọn phe của bạn – bình luận sẽ được gắn nhãn theo phe đã chọn.</div>':''}
+  </div>
+  ${F.canWrite?`<div class="fform"><textarea id="fText" class="sinput" maxlength="${FMAX}" rows="3" placeholder="Chia sẻ quan điểm của bạn... (hãy tranh luận văn minh 🙂)" oninput="fCount()"></textarea>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.5rem;gap:.5rem;flex-wrap:wrap"><div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap"><label class="fanon"><input type="checkbox" id="fAnon"> 🕶️ Đăng ẩn danh</label><span class="mt" id="fCnt">0/${FMAX}</span></div><button class="btn btn-p" style="font-size:.85rem" onclick="fPost()">💬 Gửi bình luận</button></div></div>`:''}
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0 .8rem">
+    <h3 class="stitle" style="margin:0;font-size:1.05rem">Bình luận (${t.comments.length})</h3>
+    <div class="chips" style="margin:0">
+      <span class="chip ${F.side==='all'?'on':''}" onclick="F.side='all';fRender()">Tất cả</span>
+      <span class="chip ${F.side==='a'?'on':''}" onclick="F.side='a';fRender()">Phe ${esc(deb.a)}</span>
+      <span class="chip ${F.side==='b'?'on':''}" onclick="F.side='b';fRender()">Phe ${esc(deb.b)}</span>
+      <span class="chip ${F.sort==='new'?'on':''}" onclick="F.sort='new';fRender()">🕒 Mới nhất</span>
+      <span class="chip ${F.sort==='top'?'on':''}" onclick="F.sort='top';fRender()">🔥 Nhiều thích</span>
+    </div>
+  </div>
+  <div class="flist">${list.length?list.map(c=>{
+    const k=c.uid+':'+c.id, liked=myLikes.has(k), canDel=!c.seed&&F.canWrite&&(c.uid===F.uid||F.isOwner);
+    const mine=!c.seed&&c.uid===F.uid;
+    const nm=c.anon?(mine?'Ẩn danh (bạn)':'Ẩn danh'):c.seed?c.name:fName(c.uid), av=(c.anon||c.seed)?'':F.avatars[c.uid];
+    const ini=c.anon?'?':(nm[0]||'?').toUpperCase();
+    const sideTag=c.side?`<span class="fside ${c.side==='a'?'fa':'fb'}">${esc(c.side==='a'?deb.a:deb.b)}</span>`:'';
+    return `<div class="fcm"><div class="fav${c.anon?' anon':''}">${av&&/^(https:|data:image\/)/.test(av)?`<img src="${esc(av)}" alt="">`:esc(ini)}</div>
+      <div style="flex:1;min-width:0"><div class="fhd"><strong>${esc(nm)}</strong>${sideTag}<span class="mt">${fAgo(c.ts)}</span></div>
+      <div class="ftx">${esc(c.text)}</div>
+      <div class="fact"><button class="flk ${liked?'on':''}" ${dis} data-act="like" data-u="${esc(c.uid)}" data-c="${esc(c.id)}">${liked?'❤️':'🤍'} ${c.likes||''}</button>
+      ${canDel?`<button class="flk" data-act="del" data-u="${esc(c.uid)}" data-c="${esc(c.id)}">🗑️ Xóa</button>`:''}</div></div></div>`;
+  }).join(''):'<div class="lempty" style="color:var(--lg)">Chưa có bình luận nào. Hãy là người đầu tiên lên tiếng! 🏀</div>'}</div>`;
+  if($('fAnon')) $('fAnon').checked=anonOn;
+  const nt=$('fText'); if(nt){ nt.value=draft; fCount(); if(foc){ nt.focus(); try{nt.setSelectionRange(s0,s1)}catch(e){} } }
+}
+// ---- Khởi tạo ----
+function fLocal(){
+  F.mode='local'; F.uid='local'; F.canWrite=true; F.isOwner=true;
+  try{ F.data=JSON.parse(localStorage.getItem('hoopvn_forum')||'{}')||{}; }catch(e){ F.data={}; }
+  fRender();
+}
+async function initForum(){
+  $('forumRoot').addEventListener('click',e=>{
+    const b=e.target.closest('[data-act]'); if(!b||b.disabled) return;
+    if(b.dataset.act==='like') fLike(b.dataset.u,b.dataset.c);
+    else if(b.dataset.act==='del') fDel(b.dataset.u,b.dataset.c);
+  });
+  fRender();
+  const use=window.claude&&typeof window.claude.use==='function'?window.claude.use.bind(window.claude):null;
+  if(!use) return fLocal();
+  let db=null,user=null;
+  try{ [db,user]=await Promise.all([use('db'),use('user')]); }catch(e){}
+  if(!db) return fLocal();
+  F.db=db; F.user=user; F.mode='db';
+  if(user){
+    try{ F.uid=await user.id(); }catch(e){}
+    try{ F.isOwner=!!(await user.isOwner()); }catch(e){}
+    let cw=null; try{ cw=await user.can('data.write'); }catch(e){}
+    F.canWrite=!!F.uid&&cw!==false;
+  }
+  F.loadTimer=setTimeout(()=>{F.stale=true;fRender()},10000);
+  let pending=new Set(DEB.map(d=>d.id));
+  DEB.forEach(deb=>{
+    db.collection(deb.id).onSnapshot(snap=>{
+      const m={}; snap.docs.forEach(d=>{ if(d.exists) m[d.id]=d.data(); });
+      F.data[deb.id]=m;
+      if(!snap.metadata.fromCache){ pending.delete(deb.id); if(!pending.size){ clearTimeout(F.loadTimer); F.stale=false; } }
+      fRender();
+    },err=>{ pending.delete(deb.id); clearTimeout(F.loadTimer); F.stale=true; fRender(); });
+  });
+  fRender();
+}
+
+init();
+initForum();
+</script>
+</body>
+</html>
+
+</body></html>
